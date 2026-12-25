@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#031712">
+  <meta name="description" content="VelaPicks — Curated Global Deals, Verified Coupons, Multi-Store Discounts & Play-to-Earn Rewards.">
+  <meta name="keywords" content="VelaPicks, global deals, verified coupons, Amazon deals, Daraz offers, AliExpress promo, cash rewards">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.io">
+  <meta property="og:title" content="VelaPicks — Curated Global Deals & Rewards">
+  <meta property="og:description" content="Handpicked global deals, verified promo codes, and daily coin rewards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.io">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E5C158'/%3E%3Cstop offset='100%25' stop-color='%23B8860B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23031712'/%3E%3Cpath d='M16 18L32 50L48 18H39L32 34L25 18H16Z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%2334D399'/%3E%3C/svg%3E">
+  <title>VelaPicks — Curated Global Deals & Rewards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="syncBanner" class="sync-banner hidden" role="alert">
+    <span id="syncBannerText">Sync Pending: Local changes saved offline.</span>
+    <button type="button" class="btn-gold-xs" onclick="syncNow()">Sync Pending Now</button>
+  </div>
+
+  <header class="top-header" id="topHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn menu-trigger" id="menuBtn" aria-label="Open Menu" onclick="toggleDrawer(true)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand-wrap" onclick="resetFilters()">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="16" fill="#0A362A" stroke="#E5C158" stroke-width="3"/>
+              <path d="M16 18L32 50L48 18H39L32 34L25 18H16Z" fill="#E5C158"/>
+              <circle cx="32" cy="14" r="4" fill="#34D399"/>
+            </svg>
+          </span>
+          <span class="brand-title" id="brandNameHeader">VelaPicks</span>
+        </a>
+      </div>
+
+      <div class="header-search">
+        <input type="search" id="searchInput" placeholder="Search verified deals, brands, coupons..." oninput="handleSearch(this.value)" aria-label="Search deals">
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="pill-btn coin-pill" onclick="openModal('gamesModal')" title="Your VelaCoins">
+          <span>🪙</span><strong id="headerCoinCount">0</strong>
+        </button>
+        <button type="button" class="pill-btn currency-pill" id="headerCurrencyBtn" onclick="toggleCurrency()" title="Switch Currency">
+          $ USD
+        </button>
+        <button type="button" class="icon-btn theme-btn" id="headerThemeBtn" onclick="toggleTheme()" aria-label="Toggle Theme" title="Switch Theme">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <span class="gold-dot"></span>
+        <strong id="brandNameDrawer">VelaPicks</strong>
+      </div>
+      <button type="button" class="icon-btn" onclick="toggleDrawer(false)" aria-label="Close Menu">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <label class="drawer-label" data-i18n="language">Language</label>
+        <select id="drawerLangSelect" class="drawer-select" onchange="setLanguage(this.value)">
+          <option value="en">🇺🇸 English (EN)</option>
+          <option value="bn">🇧🇩 বাংলা (BN)</option>
+          <option value="ar">🇸🇦 العربية (AR - RTL)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+          <option value="pt">🇧🇷 Português (PT)</option>
+          <option value="hi">🇮🇳 हिन्दी (HI)</option>
+          <option value="de">🇩🇪 Deutsch (DE)</option>
+        </select>
+      </div>
+
+      <div class="drawer-row-2">
+        <button type="button" class="drawer-chip" onclick="toggleCurrency()">
+          <span>💱</span> <span id="drawerCurrencyLabel">USD ($) / BDT (৳)</span>
+        </button>
+        <button type="button" class="drawer-chip" onclick="toggleTheme()">
+          <span>🌓</span> <span id="drawerThemeLabel">Night / Light</span>
+        </button>
+      </div>
+      <nav class="drawer-nav">
+        <button type="button" class="drawer-link" onclick="drawerAction(() => openModal('gamesModal'))">
+          <span>🎮</span> <span data-i18n="playEarn">Play &amp; Earn Coins</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="drawerAction(() => claimDailyCheckIn())">
+          <span>📅</span> <span data-i18n="dailyCheckIn">Daily Check-In (+50 🪙)</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="drawerAction(() => openModal('advertiseModal'))">
+          <span>📢</span> <span data-i18n="advertise">Advertise With Us</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="drawerAction(() => openModal('requestModal'))">
+          <span>🙋</span> <span data-i18n="requestDeal">Request a Deal</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="drawerAction(() => openModal('reviewsModal'))">
+          <span>⭐</span> <span data-i18n="reviews">Verified Reviews</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="drawerAction(() => openModal('ayatModal'))">
+          <span>🤖</span> <span>Ayat — AI Concierge &amp; Guard</span>
+        </button>
+        <button type="button" class="drawer-link gold-highlight" onclick="drawerAction(() => openOwnerAuth())">
+          <span>👑</span> <span>Owner Command Center</span>
+        </button>
+      </nav>
+
+      <div class="drawer-contact-box">
+        <div class="contact-title">Official Support &amp; Partnerships</div>
+        <a href="mailto:velapicksofficial@gmail.com" class="email-direct-link">velapicksofficial@gmail.com</a>
+        <button type="button" class="btn-outline-gold full-w" onclick="copyText('velapicksofficial@gmail.com', 'Official Email Copied!')">
+          📋 Copy Official Gmail
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top" class="main-container">
+    <section class="hero-slider" id="heroSlider" aria-label="Featured Promotions">
+      <div class="hero-track" id="heroTrack">
+        <article class="hero-slide active" data-slide="0">
+          <img src="hero1.jpg" data-fallback="https://unsplash.com" alt="Global Mega Tech & Luxury Deals" onerror="handleHeroImgError(this, 0)">
+          <div class="hero-overlay">
+            <span class="hero-badge">🔥 GLOBAL FLASH EVENT</span>
+            <h1 id="heroTitle0">Up to 75% Off Verified Global Tech &amp; Luxury Picks</h1>
+            <p id="heroSub0">Curated daily across Amazon, Daraz, AliExpress &amp; top global stores with instant promo codes.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-gold" onclick="filterByMode('flash')">Explore Flash Deals</button>
+              <button type="button" class="btn-glass" onclick="openModal('gamesModal')">Win Free Coins 🪙</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="1">
+          <img src="hero2.jpg" data-fallback="https://unsplash.com" alt="Play to Earn VIP Rewards" onerror="handleHeroImgError(this, 1)">
+          <div class="hero-overlay">
+            <span class="hero-badge">🪙 PLAY &amp; EARN REWARDS</span>
+            <h2 id="heroTitle1">Spin, Play &amp; Unlock Exclusive VIP Coin Discounts</h2>
+            <p id="heroSub1">Check in daily, spin the Emerald Wheel, and redeem VelaCoins for extra coupon unlocks.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-gold" onclick="openModal('gamesModal')">Play Mini-Games</button>
+              <button type="button" class="btn-glass" onclick="filterByMode('vip')">VIP Coin Deals</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="2">
+          <img src="hero3.jpg" data-fallback="https://unsplash.com" alt="Ayat AI Verified Deals" onerror="handleHeroImgError(this, 2)">
+          <div class="hero-overlay">
+            <span class="hero-badge">🛡️ AYAT AI VERIFIED</span>
+            <h2 id="heroTitle2">100% Scam-Checked Links &amp; Real Savings Breakdown</h2>
+            <p id="heroSub2">Protected by Ayat AI Guard. Promote your brand or request custom global deals anytime.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-gold" onclick="openModal('advertiseModal')">Advertise Brand</button>
+              <button type="button" class="btn-glass" onclick="openModal('ayatModal')">Ask Ayat AI</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls-bottom">
+        <div class="hero-dots" id="heroDots">
+          <button type="button" class="hero-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="hero-arrow" onclick="moveSlide(-1)" aria-label="Previous Slide">‹</button>
+          <button type="button" class="hero-arrow" onclick="moveSlide(1)" aria-label="Next Slide">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section" aria-label="Store and Category Filters">
+      <div class="filter-group-head">
+        <span class="filter-label">🏪 Filter by Affiliate Store</span>
+        <span class="deal-counter" id="dealCounterText">Showing 0 Verified Deals</span>
+      </div>
+      <div class="chip-scroll" id="storeFilterBar"></div>
+
+      <div class="filter-group-head mt-8">
+        <span class="filter-label">🗂️ 20 Global Categories</span>
+        <button type="button" class="link-btn-gold" onclick="resetFilters()">Reset All</button>
+      </div>
+      <div class="chip-scroll" id="categoryFilterBar"></div>
+    </section>
+    <section class="deals-section" aria-label="Curated Deals Grid">
+      <div id="dealsGrid" class="deals-grid"></div>
+      <div id="emptyDealsState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>No matching deals found</h3>
+        <p>Try clearing filters or request a custom deal for this product.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-gold" onclick="resetFilters()">Show All Deals</button>
+          <button type="button" class="btn-glass" onclick="openModal('requestModal')">Request a Deal</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-footer-strip">
+      <div class="trust-item">✔ 100% Verified Coupons</div>
+      <div class="trust-item">🛡️ Ayat AI Scam-Shield</div>
+      <div class="trust-item">🌍 Global Multi-Store Sync</div>
+      <div class="trust-item">📧 velapicksofficial@gmail.com</div>
+    </section>
+  </main>
+
+  <nav class="bottom-dock" aria-label="Bottom Navigation">
+    <button type="button" class="dock-item active" id="dockHome" onclick="setDockTab('home')">
+      <span class="dock-icon">🏠</span>
+      <span class="dock-text">Home</span>
+    </button>
+    <button type="button" class="dock-item" id="dockFlash" onclick="setDockTab('flash')">
+      <span class="dock-icon">⚡</span>
+      <span class="dock-text">Flash Deals</span>
+    </button>
+    <button type="button" class="dock-item" id="dockGames" onclick="setDockTab('games')">
+      <span class="dock-icon">🎮</span>
+      <span class="dock-text">Mini-Games</span>
+    </button>
+    <button type="button" class="dock-item" id="dockAyat" onclick="setDockTab('ayat')">
+      <span class="dock-icon">🤖</span>
+      <span class="dock-text">Ayat AI</span>
+    </button>
+    <button type="button" class="dock-item" id="dockInstall" onclick="triggerInstallApp()">
+      <span class="dock-icon">📲</span>
+      <span class="dock-text">Install App</span>
+    </button>
+  </nav>
+
+  <div id="socialProofToast" class="social-toast hidden" role="status" aria-live="polite"></div>
+  <div id="actionToast" class="action-toast hidden" role="status" aria-live="polite"></div>
+
+  <div id="modalBackdrop" class="backdrop hidden" onclick="closeAllModals()"></div>
+
+  <div id="quickViewModal" class="modal-box hidden" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-head">
+      <span class="verified-pill">✔ Verified Deal Breakdown</span>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" id="quickViewBody"></div>
+  </div>
+
+  <div id="gamesModal" class="modal-box modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="gamesTitle">
+    <div class="modal-head">
+      <h3 id="gamesTitle">🎮 Play &amp; Earn VelaCoins (<span id="modalCoinCount">0</span> 🪙)</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="game-tabs">
+        <button type="button" class="game-tab active" onclick="switchGameTab('checkin', this)">📅 Daily Check-In</button>
+        <button type="button" class="game-tab" onclick="switchGameTab('wheel', this)">🎡 Lucky Spin</button>
+        <button type="button" class="game-tab" onclick="switchGameTab('vault', this)">💰 Gold Vault</button>
+        <button type="button" class="game-tab" onclick="switchGameTab('mystery', this)">🎁 Mystery Box</button>
+      </div>
+      <div id="gameStage" class="game-stage"></div>
+    </div>
+  </div>
+
+  <div id="ayatModal" class="modal-box hidden" role="dialog" aria-modal="true" aria-labelledby="ayatTitle">
+    <div class="modal-head">
+      <div class="ayat-head-info">
+        <span class="ayat-avatar">🤖</span>
+        <div>
+          <h3 id="ayatTitle">Ayat — VelaPicks AI Concierge &amp; Guard</h3>
+          <small class="mint-text">● Online • Scam-Shield &amp; Deal Finder</small>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="ayatChatBox" class="ayat-chat-box"></div>
+      <div class="ayat-quick-prompts">
+        <button type="button" class="chip-mini" onclick="askAyatPreset('Best deals today?')">🔥 Best deals?</button>
+        <button type="button" class="chip-mini" onclick="askAyatPreset('How to earn coins?')">🪙 Earn coins</button>
+        <button type="button" class="chip-mini" onclick="askAyatPreset('Check link safety')">🛡️ Link guard</button>
+      </div>
+      <form class="ayat-input-row" onsubmit="sendAyatMessage(event)">
+        <input type="text" id="ayatInput" placeholder="Ask Ayat about deals, coupons, or paste URL to scan..." required>
+        <button type="submit" class="btn-gold">Send</button>
+      </form>
+    </div>
+  </div>
+  <div id="advertiseModal" class="modal-box hidden" role="dialog" aria-modal="true" aria-labelledby="advTitle">
+    <div class="modal-head">
+      <h3 id="advTitle">📢 Self-Serve Brand Advertising (Ayat AI Guarded)</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-sm">Submit your verified HTTPS product deal. Ayat AI automatically scans link safety before publishing.</p>
+      <form id="advertiseForm" class="stack-form" onsubmit="submitSponsoredAd(event)">
+        <input type="text" id="advBrand" placeholder="Brand or Store Name (e.g., Anker Global)" required>
+        <input type="text" id="advTitleInput" placeholder="Deal Headline (e.g., 45% Off GaN 100W Charger)" required>
+        <input type="url" id="advUrl" placeholder="Destination URL (Must start with https://)" required>
+        <div class="form-row-2">
+          <input type="number" step="0.01" id="advPrice" placeholder="Deal Price ($ USD)" required>
+          <input type="number" step="0.01" id="advOrigPrice" placeholder="Original Price ($ USD)" required>
+        </div>
+        <div class="form-row-2">
+          <input type="text" id="advCoupon" placeholder="Promo Code (Optional)">
+          <select id="advCategory"></select>
+        </div>
+        <input type="url" id="advImg" placeholder="Product Image URL (https://...)" required>
+        <input type="email" id="advEmail" placeholder="Your Business Email" required>
+        <button type="submit" class="btn-gold full-w">🛡️ Scan with Ayat AI &amp; Publish</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="requestModal" class="modal-box hidden" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <div class="modal-head">
+      <h3 id="reqTitle">🙋 Request a Global Deal or Coupon</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-sm">Looking for a specific product discount? Our team &amp; Ayat AI will hunt the lowest verified price.</p>
+      <form id="requestDealForm" class="stack-form" onsubmit="submitDealRequest(event)">
+        <input type="text" id="reqProduct" placeholder="Product Name &amp; Model (e.g., Sony WH-1000XM5)" required>
+        <select id="reqStore">
+          <option value="Any Store">Preferred Store: Any Global Store</option>
+          <option value="Amazon">Amazon</option>
+          <option value="Daraz">Daraz</option>
+          <option value="AliExpress">AliExpress</option>
+          <option value="Temu">Temu</option>
+          <option value="eBay">eBay</option>
+        </select>
+        <input type="number" step="0.01" id="reqTargetPrice" placeholder="Target Budget ($ USD)" required>
+        <input type="text" id="reqContact" placeholder="Your Email or WhatsApp (Optional)">
+        <button type="submit" class="btn-gold full-w">Submit Deal Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="reviewsModal" class="modal-box hidden" role="dialog" aria-modal="true" aria-labelledby="revTitle">
+    <div class="modal-head">
+      <h3 id="revTitle">⭐ Global Shopper Reviews &amp; Savings Proof</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="reviewsList" class="reviews-list"></div>
+      <form class="stack-form mt-12" onsubmit="submitUserReview(event)">
+        <div class="form-row-2">
+          <input type="text" id="revName" placeholder="Your Name" required>
+          <select id="revRating">
+            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+          </select>
+        </div>
+        <input type="text" id="revComment" placeholder="Share how much you saved on VelaPicks..." required>
+        <button type="submit" class="btn-outline-gold full-w">Post Verified Review</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="ownerPinModal" class="modal-box modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-head">
+      <h3 id="pinTitle">👑 Owner Command Access</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-sm">Enter your Owner Security PIN (Default: 2026) to manage deals, GitHub Sync &amp; affiliate IDs.</p>
+      <form class="stack-form" onsubmit="verifyOwnerPin(event)">
+        <input type="password" id="ownerPinInput" inputmode="numeric" placeholder="Enter PIN" required>
+        <button type="submit" class="btn-gold full-w">Unlock Command Center</button>
+      </form>
+    </div>
+  </div>
+  <div id="ownerModal" class="modal-box modal-xl hidden" role="dialog" aria-modal="true" aria-labelledby="ownerDashTitle">
+    <div class="modal-head">
+      <h3 id="ownerDashTitle">👑 VelaPicks Master Command Center</h3>
+      <button type="button" class="icon-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="owner-tabs">
+        <button type="button" class="owner-tab active" onclick="switchOwnerTab('deals', this)">📦 Deals &amp; Auto-Tag</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('github', this)">🔄 5-Layer GitHub Sync</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('stores', this)">🏪 Affiliate Stores</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('social', this)">📣 Viral Caption AI</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('inbox', this)">📬 Ads &amp; Requests</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('settings', this)">⚙️ Brand &amp; Switches</button>
+      </div>
+
+      <div id="ownerPane-deals" class="owner-pane active">
+        <form id="ownerDealForm" class="stack-form" onsubmit="saveOwnerDeal(event)">
+          <input type="hidden" id="editDealId">
+          <div class="form-row-2">
+            <input type="text" id="dealTitleInput" placeholder="Product Title (e.g., Apple AirPods Pro 2)" required>
+            <input type="url" id="dealUrlInput" placeholder="Paste Product URL (Auto-Tags Affiliate ID)" oninput="previewAutoTag(this.value)" required>
+          </div>
+          <div id="autoTagPreview" class="tag-preview-bar">Smart Auto-Tagger ready: Paste Amazon, Daraz, AliExpress, Temu, eBay, or any store URL.</div>
+          <div class="form-row-3">
+            <select id="dealStoreSelect"></select>
+            <select id="dealCatSelect"></select>
+            <input type="text" id="dealCouponInput" placeholder="Coupon Code (e.g., VELA20)">
+          </div>
+          <div class="form-row-3">
+            <input type="number" step="0.01" id="dealPriceInput" placeholder="Sale Price ($ USD)" required>
+            <input type="number" step="0.01" id="dealOrigInput" placeholder="Original Price ($ USD)" required>
+            <input type="number" id="dealCoinCostInput" placeholder="VIP Coin Cost (0 = Free)" value="0">
+          </div>
+          <div class="form-row-2">
+            <input type="url" id="dealImgInput" placeholder="Image URL or upload WebP below">
+            <input type="datetime-local" id="dealExpiryInput" title="Deal Expiry Time">
+          </div>
+          <div class="upload-webp-box">
+            <label class="btn-outline-gold btn-sm">
+              📸 Select &amp; Auto-Compress WebP Image(s)
+              <input type="file" id="dealWebpFiles" accept="image/*" multiple hidden onchange="handleWebpUpload(this.files)">
+            </label>
+            <span id="webpUploadStatus" class="muted-sm">Converts 5–15MB photos to lightweight WebP &amp; uploads to GitHub.</span>
+          </div>
+          <div class="checkbox-row">
+            <label><input type="checkbox" id="dealFlashCheck"> ⚡ Flash Deal</label>
+            <label><input type="checkbox" id="dealVerifiedCheck" checked> ✔ Verified Deal</label>
+          </div>
+          <div class="form-row-2">
+            <button type="submit" class="btn-gold">💾 Save Deal &amp; Sync</button>
+            <button type="button" class="btn-glass" onclick="resetOwnerDealForm()">Clear Form</button>
+          </div>
+        </form>
+        <div id="ownerDealsList" class="owner-list mt-12"></div>
+      </div>
+
+      <div id="ownerPane-github" class="owner-pane hidden">
+        <div class="sync-status-card" id="githubSyncStatusBox">
+          Status: Ready • Zero-Friction 5-Layer Sync Engine Active
+        </div>
+        <form class="stack-form" onsubmit="saveGithubConfig(event)">
+          <div class="form-row-3">
+            <div>
+              <label class="field-lbl">GitHub Username</label>
+              <input type="text" id="ghUser" value="velapicksofficial-design" required>
+            </div>
+            <div>
+              <label class="field-lbl">Repository Name (No Hyphen)</label>
+              <input type="text" id="ghRepo" value="velapicks" required>
+            </div>
+            <div>
+              <label class="field-lbl">Branch</label>
+              <input type="text" id="ghBranch" value="main" required>
+            </div>
+          </div>
+          <div>
+            <label class="field-lbl">GitHub Personal Access Token (Auto-Sanitized)</label>
+            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx or github_pat_xxxxxxxxxxxx">
+          </div>
+          <div class="form-row-2">
+            <button type="submit" class="btn-gold">🔐 Save &amp; Test Connection</button>
+            <button type="button" class="btn-outline-gold" onclick="syncNow(true)">🚀 Push data.json Now</button>
+          </div>
+        </form>
+        <div class="recovery-grid mt-12">
+          <button type="button" class="btn-glass" onclick="copyMagicRecoveryLink()">🪄 Copy Magic Recovery Link</button>
+          <button type="button" class="btn-glass" onclick="downloadFullBackup()">⬇️ Download JSON Backup</button>
+          <label class="btn-glass text-center">
+            ⬆️ Restore JSON Backup
+            <input type="file" accept=".json" hidden onchange="restoreFullBackup(this.files[0])">
+          </label>
+        </div>
+      </div>
+      <div id="ownerPane-stores" class="owner-pane hidden">
+        <p class="muted-sm">Manage default Affiliate IDs and add unlimited custom affiliate stores to the top filter bar.</p>
+        <form class="stack-form" onsubmit="saveAffiliateIds(event)">
+          <div class="form-row-2">
+            <div>
+              <label class="field-lbl">Amazon Associate Tag</label>
+              <input type="text" id="cfgAmazonTag" value="velapicks0a-20" required>
+            </div>
+            <div>
+              <label class="field-lbl">Daraz Affiliate Member ID</label>
+              <input type="text" id="cfgDarazId" value="171412431" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-gold">Update Core Affiliate IDs</button>
+        </form>
+        <hr class="divider">
+        <form class="stack-form" onsubmit="addCustomStore(event)">
+          <div class="form-row-3">
+            <input type="text" id="newStoreName" placeholder="Store Name (e.g., Walmart)" required>
+            <input type="text" id="newStoreDomain" placeholder="Domain (e.g., walmart.com)" required>
+            <input type="text" id="newStoreParam" placeholder="Tag Param (e.g., affid=123)" required>
+          </div>
+          <button type="submit" class="btn-outline-gold">+ Add Custom Affiliate Store</button>
+        </form>
+        <div id="customStoresList" class="owner-list mt-12"></div>
+      </div>
+
+      <div id="ownerPane-social" class="owner-pane hidden">
+        <p class="muted-sm">Select a deal to generate ready-to-post viral captions for Facebook, WhatsApp, Telegram &amp; X.</p>
+        <select id="socialDealSelect" class="drawer-select" onchange="generateViralCaptions()"></select>
+        <div class="caption-card mt-8">
+          <div class="caption-head"><strong>🌐 Bilingual Viral (EN + বাংলা)</strong><button type="button" class="btn-gold-xs" onclick="copyFromEl('capBilingual')">Copy</button></div>
+          <textarea id="capBilingual" rows="4" readonly></textarea>
+        </div>
+        <div class="caption-card mt-8">
+          <div class="caption-head"><strong>🇺🇸 Global English Punch</strong><button type="button" class="btn-gold-xs" onclick="copyFromEl('capGlobal')">Copy</button></div>
+          <textarea id="capGlobal" rows="3" readonly></textarea>
+        </div>
+        <div class="caption-card mt-8">
+          <div class="caption-head"><strong>🇧🇩 Bangladeshi Viral Deal Post</strong><button type="button" class="btn-gold-xs" onclick="copyFromEl('capBangla')">Copy</button></div>
+          <textarea id="capBangla" rows="3" readonly></textarea>
+        </div>
+      </div>
+
+      <div id="ownerPane-inbox" class="owner-pane hidden">
+        <h4>📢 Submitted Brand Ads (Ayat AI Guard Log)</h4>
+        <div id="ownerAdsList" class="owner-list"></div>
+        <h4 class="mt-12">🙋 Visitor Deal Requests</h4>
+        <div id="ownerRequestsList" class="owner-list"></div>
+      </div>
+
+      <div id="ownerPane-settings" class="owner-pane hidden">
+        <form class="stack-form" onsubmit="saveBrandSettings(event)">
+          <div class="form-row-3">
+            <div>
+              <label class="field-lbl">Brand Name</label>
+              <input type="text" id="cfgBrandName" value="VelaPicks" required>
+            </div>
+            <div>
+              <label class="field-lbl">USD to BDT Rate (৳)</label>
+              <input type="number" step="0.1" id="cfgBdtRate" value="120" required>
+            </div>
+            <div>
+              <label class="field-lbl">New Owner PIN</label>
+              <input type="password" id="cfgOwnerPin" value="2026" required>
+            </div>
+          </div>
+          <div class="switch-grid">
+            <label><input type="checkbox" id="swSocialProof" checked> Live Social Proof Toast</label>
+            <label><input type="checkbox" id="swAutoHideExpired" checked> Auto-Hide Expired Deals</label>
+            <label><input type="checkbox" id="swAyatAutoApprove" checked> Ayat AI Auto-Approve Safe Ads</label>
+            <label><input type="checkbox" id="swMiniGames" checked> Play &amp; Earn Mini-Games</label>
+          </div>
+          <button type="submit" class="btn-gold full-w">Save Brand &amp; Switchboard Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
