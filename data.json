@@ -52,22 +52,6 @@
   ],
   "deals": [
     {
-      "id": "vp-104",
-      "title": "Mechanical RGB 75% Gasket Hot-Swappable Wireless Gaming Keyboard",
-      "store": "AliExpress",
-      "category": "Gaming & Consoles",
-      "salePrice": 42,
-      "origPrice": 89,
-      "coupon": "VELAKEY12",
-      "url": "https://aliexpress.com",
-      "image": "https://unsplash.com",
-      "claimedPct": 68,
-      "isFlash": false,
-      "isVerified": true,
-      "coinCost": 50,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
       "id": "vp-105",
       "title": "Smart LED Ambient Desk Light Bar with Wireless Touch Dimmer",
       "store": "Temu",
