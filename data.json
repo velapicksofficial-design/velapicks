@@ -1,1 +1,174 @@
-
+{
+  "meta": {
+    "brandName": "VelaPicks",
+    "tagline": "Curated Global Deals & Rewards",
+    "contactEmail": "velapicksofficial@gmail.com",
+    "bdtRate": 120,
+    "amazonTag": "velapicks0a-20",
+    "darazId": "171412431",
+    "switches": {
+      "socialProof": true,
+      "autoHideExpired": true,
+      "ayatAutoApprove": true,
+      "miniGames": true
+    }
+  },
+  "customStores": [
+    { "name": "Amazon", "domain": "amazon.com", "param": "tag=velapicks0a-20" },
+    { "name": "Daraz", "domain": "daraz.com.bd", "param": "aff_id=171412431" },
+    { "name": "AliExpress", "domain": "aliexpress.com", "param": "aff_platform=velapicks" },
+    { "name": "Temu", "domain": "temu.com", "param": "refer_id=velapicks" },
+    { "name": "eBay", "domain": "ebay.com", "param": "campid=velapicks" },
+    { "name": "ClickBank", "domain": "clickbank.net", "param": "hop=velapicks" },
+    { "name": "Impact", "domain": "impact.com", "param": "irclickid=velapicks" }
+  ],
+  "deals": [
+    {
+      "id": "vp-101",
+      "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones (Midnight Black)",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 278.00,
+      "origPrice": 399.99,
+      "coupon": "VELASONIC20",
+      "url": "https://amazon.com",
+      "image": "https://unsplash.com",
+      "claimedPct": 84,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-102",
+      "title": "Anker Prime 100W 3-Port GaN Wall Charger Fast Compact Adapter",
+      "store": "Amazon",
+      "category": "Mobile & Accessories",
+      "salePrice": 49.99,
+      "origPrice": 84.99,
+      "coupon": "ANKERGAN15",
+      "url": "https://amazon.com",
+      "image": "https://unsplash.com",
+      "claimedPct": 76,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-103",
+      "title": "Baseus Bowie MA10 Active Noise Cancelling Wireless Earbuds 140H Playtime",
+      "store": "Daraz",
+      "category": "Electronics & Audio",
+      "salePrice": 24.50,
+      "origPrice": 55.00,
+      "coupon": "DARAZVELA10",
+      "url": "https://daraz.com.bd",
+      "image": "https://unsplash.com",
+      "claimedPct": 91,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-104",
+      "title": "Mechanical RGB 75% Gasket Hot-Swappable Wireless Gaming Keyboard",
+      "store": "AliExpress",
+      "category": "Gaming & Consoles",
+      "salePrice": 42.00,
+      "origPrice": 89.00,
+      "coupon": "VELAKEY12",
+      "url": "https://aliexpress.com",
+      "image": "https://unsplash.com",
+      "claimedPct": 68,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 50,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-105",
+      "title": "Smart LED Ambient Desk Light Bar with Wireless Touch Dimmer",
+      "store": "Temu",
+      "category": "Smart Home & Lighting",
+      "salePrice": 16.90,
+      "origPrice": 45.00,
+      "coupon": "TEMUGLOW30",
+      "url": "https://temu.com",
+      "image": "https://unsplash.com",
+      "claimedPct": 82,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-106",
+      "title": "Minimalist Chronograph Sapphire Glass Stainless Luxury Wristwatch",
+      "store": "eBay",
+      "category": "Watches & Jewelry",
+      "salePrice": 64.00,
+      "origPrice": 149.00,
+      "coupon": "LUXWATCH25",
+      "url": "https://ebay.com",
+      "image": "https://unsplash.com",
+      "claimedPct": 73,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-107",
+      "title": "Ergonomic Mesh Executive Home Office Chair with Lumbar Support",
+      "store": "Daraz",
+      "category": "Home & Kitchen",
+      "salePrice": 89.00,
+      "origPrice": 165.00,
+      "coupon": "OFFICEVELA",
+      "url": "https://daraz.com.bd",
+      "image": "https://unsplash.com",
+      "claimedPct": 64,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
+      "id": "vp-108",
+      "title": "AI Productivity & Creator Bundle Lifetime Cloud License",
+      "store": "ClickBank",
+      "category": "Software & SaaS",
+      "salePrice": 29.00,
+      "origPrice": 119.00,
+      "coupon": "VELASAAS75",
+      "url": "https://clickbank.net",
+      "image": "https://unsplash.com",
+      "claimedPct": 88,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 100,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    }
+  ],
+  "sponsoredAds": [],
+  "dealRequests": [],
+  "reviews": [
+    {
+      "name": "Tariqul Islam (Dhaka)",
+      "rating": 5,
+      "comment": "Saved ৳3,200 on Daraz earbuds using VelaPicks verified promo code!"
+    },
+    {
+      "name": "Sophia Martinez (Madrid)",
+      "rating": 5,
+      "comment": "Unlocked the VIP software bundle with my daily spin coins. Instant working link!"
+    },
+    {
+      "name": "Daniel Carter (Austin)",
+      "rating": 5,
+      "comment": "Cleanest deal site without fake expired codes. Ayat AI link checker is super handy."
+    }
+  ]
+}
