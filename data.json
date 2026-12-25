@@ -52,22 +52,6 @@
   ],
   "deals": [
     {
-      "id": "vp-107",
-      "title": "Ergonomic Mesh Executive Home Office Chair with Lumbar Support",
-      "store": "Daraz",
-      "category": "Home & Kitchen",
-      "salePrice": 89,
-      "origPrice": 165,
-      "coupon": "OFFICEVELA",
-      "url": "https://daraz.com.bd",
-      "image": "https://unsplash.com",
-      "claimedPct": 64,
-      "isFlash": false,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
       "id": "vp-108",
       "title": "AI Productivity & Creator Bundle Lifetime Cloud License",
       "store": "ClickBank",
