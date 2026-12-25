@@ -52,38 +52,6 @@
   ],
   "deals": [
     {
-      "id": "vp-101",
-      "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones (Midnight Black)",
-      "store": "Amazon",
-      "category": "Electronics & Audio",
-      "salePrice": 278,
-      "origPrice": 399.99,
-      "coupon": "VELASONIC20",
-      "url": "https://amazon.com",
-      "image": "https://unsplash.com",
-      "claimedPct": 84,
-      "isFlash": true,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
-      "id": "vp-103",
-      "title": "Baseus Bowie MA10 Active Noise Cancelling Wireless Earbuds 140H Playtime",
-      "store": "Daraz",
-      "category": "Electronics & Audio",
-      "salePrice": 24.5,
-      "origPrice": 55,
-      "coupon": "DARAZVELA10",
-      "url": "https://daraz.com.bd",
-      "image": "https://unsplash.com",
-      "claimedPct": 91,
-      "isFlash": true,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
       "id": "vp-104",
       "title": "Mechanical RGB 75% Gasket Hot-Swappable Wireless Gaming Keyboard",
       "store": "AliExpress",
