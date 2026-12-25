@@ -52,38 +52,6 @@
   ],
   "deals": [
     {
-      "id": "vp-1798227404677",
-      "title": "Ninja Fresh Brew Coffee Maker, 12 Cup Glass Carafe, Stainless Steel, CE251 Programmable, Classic & Rich brew, 70-oz. Removable Water Reservoir, Small Batch, 24-hr Delay Brew, Adjustable Warming Plate",
-      "store": "Amazon",
-      "category": "Home & Kitchen",
-      "salePrice": 69.99,
-      "origPrice": 89.99,
-      "coupon": "",
-      "url": "https://link.amazon/B07hYVUHo",
-      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798227362138-1.webp",
-      "claimedPct": 72,
-      "isFlash": false,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-01-30T19:36:00.000Z"
-    },
-    {
-      "id": "vp-1798227083970",
-      "title": "Buenkee Dog Grooming Vacuum Kit, 15000Pa Clipper, Shedding Brush, 2L, White Brush, Trim and deshed at Home with Less Flying Fur, Mess-Control Suction and Fewer Emptying Breaks During Longer Sessions",
-      "store": "Amazon",
-      "category": "Pet Supplies",
-      "salePrice": 62.99,
-      "origPrice": 89.99,
-      "coupon": "",
-      "url": "https://link.amazon/B00vs90qG",
-      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798227063669-2.webp",
-      "claimedPct": 72,
-      "isFlash": false,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-01-30T19:30:00.000Z"
-    },
-    {
       "id": "vp-1798225297654",
       "title": "Buenkee Dog Grooming Vacuum Kit, 15000Pa Clipper, Shedding Brush, 2L, White Brush, Trim and deshed at Home with Less Flying Fur, Mess-Control Suction and Fewer Emptying Breaks During Longer Sessions",
       "store": "Amazon",
