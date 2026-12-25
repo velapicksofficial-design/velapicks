@@ -52,38 +52,6 @@
   ],
   "deals": [
     {
-      "id": "vp-105",
-      "title": "Smart LED Ambient Desk Light Bar with Wireless Touch Dimmer",
-      "store": "Temu",
-      "category": "Smart Home & Lighting",
-      "salePrice": 16.9,
-      "origPrice": 45,
-      "coupon": "TEMUGLOW30",
-      "url": "https://temu.com",
-      "image": "https://unsplash.com",
-      "claimedPct": 82,
-      "isFlash": true,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
-      "id": "vp-106",
-      "title": "Minimalist Chronograph Sapphire Glass Stainless Luxury Wristwatch",
-      "store": "eBay",
-      "category": "Watches & Jewelry",
-      "salePrice": 64,
-      "origPrice": 149,
-      "coupon": "LUXWATCH25",
-      "url": "https://ebay.com",
-      "image": "https://unsplash.com",
-      "claimedPct": 73,
-      "isFlash": false,
-      "isVerified": true,
-      "coinCost": 0,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    },
-    {
       "id": "vp-107",
       "title": "Ergonomic Mesh Executive Home Office Chair with Lumbar Support",
       "store": "Daraz",
