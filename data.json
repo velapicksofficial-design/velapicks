@@ -50,24 +50,7 @@
       "param": "irclickid=velapicks"
     }
   ],
-  "deals": [
-    {
-      "id": "vp-108",
-      "title": "AI Productivity & Creator Bundle Lifetime Cloud License",
-      "store": "ClickBank",
-      "category": "Software & SaaS",
-      "salePrice": 29,
-      "origPrice": 119,
-      "coupon": "VELASAAS75",
-      "url": "https://clickbank.net",
-      "image": "https://unsplash.com",
-      "claimedPct": 88,
-      "isFlash": true,
-      "isVerified": true,
-      "coinCost": 100,
-      "expiresAt": "2027-12-31T23:59:59Z"
-    }
-  ],
+  "deals": [],
   "sponsoredAds": [],
   "dealRequests": [],
   "reviews": [
