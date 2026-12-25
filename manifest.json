@@ -2,17 +2,23 @@
   "name": "VelaPicks — Curated Global Deals & Rewards",
   "short_name": "VelaPicks",
   "description": "Curated global deals, verified promo codes, and play-to-earn coin rewards.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/velapicks/",
+  "scope": "/velapicks/",
   "display": "standalone",
   "background_color": "#031712",
   "theme_color": "#031712",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23031712'/%3E%3Cpath d='M128 144L256 400L384 144H312L256 272L200 144H128Z' fill='%23E5C158'/%3E%3Ccircle cx='256' cy='112' r='32' fill='%2334D399'/%3E%3C/svg%3E",
-      "sizes": "192x192 512x512",
-      "type": "image/png+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
