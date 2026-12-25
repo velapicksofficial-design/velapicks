@@ -1,0 +1,22 @@
+name: VelaPicks Daily Health & Timestamp Bot
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON Integrity
+        run: |
+          python3 -m json.tool data.json > /dev/null
+          echo "data.json is valid JSON."
+          
