@@ -1258,3 +1258,21 @@ window.addEventListener("online", () => {
 });
 
 document.addEventListener("DOMContentLoaded", initApp);
+/* Secret Owner-Only Access */
+function checkSecretOwnerAccess() {
+  const isSecretUrl = location.hash === "#owner" || location.search.includes("owner=1");
+  const isSavedOwner = localStorage.getItem("vp_owner_device") === "1";
+
+  if (isSecretUrl || isSavedOwner) {
+    localStorage.setItem("vp_owner_device", "1");
+    const btn = document.getElementById("ownerMenuBtn");
+    if (btn) btn.classList.remove("hidden");
+    if (location.hash === "#owner") {
+      history.replaceState(null, "", location.pathname + location.search);
+      openOwnerAuth();
+    }
+  }
+}
+
+window.addEventListener("hashchange", checkSecretOwnerAccess);
+document.addEventListener("DOMContentLoaded", checkSecretOwnerAccess);
