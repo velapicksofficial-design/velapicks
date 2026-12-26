@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798270529652",
+      "title": "STANLEY Quencher H2.0 Flow State Tumbler, 30 oz, Ash Handle and Straw | 3-Position Lid | Cup Holder Compatible for Travel | Insulated Stainless Steel Cup | BPA-Free",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 20,
+      "origPrice": 40,
+      "coupon": "",
+      "url": "https://link.amazon/B0dGu5GFV",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798270525445-0.webp",
+      "claimedPct": 72,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798270333638",
       "title": "Amazon Basics Full Motion Articulating TV Wall Mount, with Swivel and Tilt, for 26\" to 55\" TVs and Flat Panels up to 80 Lbs, VESA Compatible, Single Stud, Black",
       "store": "Amazon",
