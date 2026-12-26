@@ -50,7 +50,24 @@
       "param": "irclickid=velapicks"
     }
   ],
-  "deals": [],
+  "deals": [
+    {
+      "id": "vp-1798263014575",
+      "title": "e.l.f. Glow Reviver Lip Oil, Tinted, Hydrating & Non-Sticky, Pink Quartz High-Shine Tinted Lip Oil, Hydrating, Infused with Jojoba & Nourishing Oils, Glossy Formula, Vegan & Cruelty-Free",
+      "store": "Amazon",
+      "category": "Beauty & Skincare",
+      "salePrice": 9,
+      "origPrice": 36,
+      "coupon": "",
+      "url": "https://link.amazon/B05DWwHvP",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798262987368-3.webp",
+      "claimedPct": 72,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-01-31T05:29:00.000Z"
+    }
+  ],
   "sponsoredAds": [],
   "dealRequests": [],
   "reviews": [
