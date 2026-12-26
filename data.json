@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798270333638",
+      "title": "Amazon Basics Full Motion Articulating TV Wall Mount, with Swivel and Tilt, for 26\" to 55\" TVs and Flat Panels up to 80 Lbs, VESA Compatible, Single Stud, Black",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 15.61,
+      "origPrice": 20.99,
+      "coupon": "",
+      "url": "https://link.amazon/B00khhkhj",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798270330038-0.webp",
+      "claimedPct": 72,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798269973167",
       "title": "BERFY for iPhone 17 Pro Case, Compatible with MagSafe, Deep Red Built in Screen Protector, Full Camera Protection, Shockproof Full Body Magnetic Translucent Matte Phone Case 6.3\"",
       "store": "Amazon",
