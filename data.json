@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798271601311",
+      "title": "myQ Indoor Plug-in Security Camera Gen 2 – 2K Smart Wi-Fi Camera with Night Vision, Baby and Pet Monitor, Motion Detection and Alerts, 2-Way Audio & App Control",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 19.99,
+      "origPrice": 39.99,
+      "coupon": "",
+      "url": "https://link.amazon/B02ezw71o",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798271596868-0.webp",
+      "claimedPct": 72,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798270781177",
       "title": "BISSELL Little Green Multi-Purpose Portable Carpet Cleaner, 1400B Multi-surface upholstery cleaning; exclusive specialty tools included; car & auto detailing; Green color",
       "store": "Amazon",
