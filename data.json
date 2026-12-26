@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798270781177",
+      "title": "BISSELL Little Green Multi-Purpose Portable Carpet Cleaner, 1400B Multi-surface upholstery cleaning; exclusive specialty tools included; car & auto detailing; Green color",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 84.99,
+      "origPrice": 129.99,
+      "coupon": "",
+      "url": "https://link.amazon/B05E9Lqa9",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798270775913-0.webp",
+      "claimedPct": 72,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798270529652",
       "title": "STANLEY Quencher H2.0 Flow State Tumbler, 30 oz, Ash Handle and Straw | 3-Position Lid | Cup Holder Compatible for Travel | Insulated Stainless Steel Cup | BPA-Free",
       "store": "Amazon",
