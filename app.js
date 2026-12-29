@@ -1276,3 +1276,38 @@ function checkSecretOwnerAccess() {
 
 window.addEventListener("hashchange", checkSecretOwnerAccess);
 document.addEventListener("DOMContentLoaded", checkSecretOwnerAccess);
+/* Google International Rich-Result Schema (JSON-LD) */
+function injectGoogleSeoSchema() {
+  const deals = (appState.deals || []).slice(0, 12);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": `${appState.meta?.brandName || "VelaPicks"} Verified Global Deals`,
+    "url": window.location.origin + window.location.pathname,
+    "itemListElement": deals.map((d, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "item": {
+        "@type": "Product",
+        "name": d.title,
+        "image": d.image,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": Number(d.salePrice || 0).toFixed(2),
+          "availability": "https://schema.org",
+          "url": applyAffiliateTag(d.url)
+        }
+      }
+    }))
+  };
+  let tag = document.getElementById("vpSeoSchema");
+  if (!tag) {
+    tag = document.createElement("script");
+    tag.type = "application/ld+json";
+    tag.id = "vpSeoSchema";
+    document.head.appendChild(tag);
+  }
+  tag.textContent = JSON.stringify(schema);
+}
+window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
