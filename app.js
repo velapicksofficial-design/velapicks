@@ -1371,36 +1371,41 @@ window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
   const SITE_URL = "https://github.io";
   const CHANNEL_LINK = "https://t.me";
 
-  // ১. ওয়েবসাইটে Join Telegram বাটন যুক্ত করা
-  if (!document.getElementById("vp-tg-float")) {
-    const tgBtn = document.createElement("a");
-    tgBtn.id = "vp-tg-float";
-    tgBtn.href = CHANNEL_LINK;
-    tgBtn.target = "_blank";
-    tgBtn.rel = "noopener noreferrer";
-    tgBtn.innerHTML = "✈️ Join Telegram Deals";
-    Object.assign(tgBtn.style, {
-      position: "fixed",
-      bottom: "78px",
-      right: "16px",
-      background: "linear-gradient(135deg, #0088cc, #006699)",
-      color: "#ffffff",
-      padding: "10px 16px",
-      borderRadius: "50px",
-      fontWeight: "600",
-      fontSize: "13px",
-      textDecoration: "none",
-      boxShadow: "0 4px 14px rgba(0, 136, 204, 0.4)",
-      zIndex: "9998",
-      display: "flex",
-      alignItems: "center",
-      gap: "6px",
-      border: "1px solid rgba(255,255,255,0.2)"
-    });
-    document.body.appendChild(tgBtn);
+  function initTelegramFeatures() {
+    // ১. নিচের ডানপাশে ফ্লোটিং বাটন যুক্ত করা
+    if (document.body && !document.getElementById("vp-tg-float")) {
+      const tgBtn = document.createElement("a");
+      tgBtn.id = "vp-tg-float";
+      tgBtn.href = CHANNEL_LINK;
+      tgBtn.target = "_blank";
+      tgBtn.rel = "noopener noreferrer";
+      tgBtn.innerHTML = "✈️ Join Telegram Deals";
+      tgBtn.setAttribute("style", "position:fixed !important; bottom:85px !important; right:14px !important; background:linear-gradient(135deg,#0088cc,#006699) !important; color:#ffffff !important; padding:10px 16px !important; border-radius:50px !important; font-weight:700 !important; font-size:13px !important; text-decoration:none !important; box-shadow:0 4px 15px rgba(0,136,204,0.5) !important; z-index:99999 !important; display:flex !important; align-items:center !important; gap:6px !important; border:1px solid rgba(255,255,255,0.25) !important;");
+      document.body.appendChild(tgBtn);
+    }
+
+    // ২. আপনার দ্বিতীয় স্ক্রিনশটের সাইড মেনুর ভেতরেও বাটনটি যুক্ত করা
+    const ownerBtn = Array.from(document.querySelectorAll("button, a")).find(el => el.textContent && el.textContent.includes("Owner Command Center"));
+    if (ownerBtn && !document.getElementById("vp-tg-menu-btn")) {
+      const menuBtn = document.createElement("a");
+      menuBtn.id = "vp-tg-menu-btn";
+      menuBtn.href = CHANNEL_LINK;
+      menuBtn.target = "_blank";
+      menuBtn.rel = "noopener noreferrer";
+      menuBtn.innerHTML = "✈️ Join Official Telegram";
+      menuBtn.setAttribute("style", "display:flex !important; align-items:center !important; gap:10px !important; width:100% !important; padding:12px 16px !important; margin-top:10px !important; background:rgba(0,136,204,0.18) !important; border:1px solid #0088cc !important; border-radius:12px !important; color:#ffffff !important; font-weight:600 !important; font-size:14px !important; text-decoration:none !important; box-sizing:border-box !important;");
+      ownerBtn.parentNode.insertBefore(menuBtn, ownerBtn);
+    }
   }
 
-  // ২. নতুন ডিল সেভ করলে অটোমেটিক টেলিগ্রামে পোস্ট পাঠানো
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTelegramFeatures);
+  } else {
+    initTelegramFeatures();
+  }
+  setTimeout(initTelegramFeatures, 1200);
+
+  // ৩. নতুন ডিল সেভ করলে অটোমেটিক টেলিগ্রামে পোস্ট পাঠানো
   async function sendDealToTelegram(dealData) {
     const title = dealData.title || "New Verified Deal!";
     const store = dealData.store || "Global Store";
@@ -1446,3 +1451,4 @@ window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
     }
   });
 })();
+
