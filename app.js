@@ -1312,6 +1312,7 @@ function injectGoogleSeoSchema() {
 }
 window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
 
+
 // === VelaPicks Telegram Integration (Verified & Safe) ===
 (function() {
   const TG_BOT_TOKEN = "9007407046:AAGI05zfWHVRnGOmTtApMUtKdMVaReKL59M";
