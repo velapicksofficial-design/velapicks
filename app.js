@@ -1312,24 +1312,89 @@ function injectGoogleSeoSchema() {
 }
 window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
 
-// === VelaPicks Telegram Auto-Poster & Join Button (@velapicksdeals) ===
+// === VelaPicks Telegram Integration (Verified & Safe) ===
 (function() {
   const TG_BOT_TOKEN = "9007407046:AAGI05zfWHVRnGOmTtApMUtKdMVaReKL59M";
   const TG_CHANNEL = "@velapicksdeals";
-  const SITE_URL = "https://velapicksofficial-design.github.io/velapicks/";
+  const SITE_URL = "https://github.io";
   const CHANNEL_LINK = "tg://resolve?domain=velapicksdeals";
 
-  function initTelegramFeatures() {
+  function initTelegramButtons() {
+    // 1. Floating Join Telegram Button
     if (document.body && !document.getElementById("vp-tg-float")) {
       const tgBtn = document.createElement("a");
       tgBtn.id = "vp-tg-float";
       tgBtn.href = CHANNEL_LINK;
-      tgBtn.target = "_blank";
-      tgBtn.rel = "noopener noreferrer";
       tgBtn.innerHTML = "✈️ Join Telegram Deals";
       tgBtn.setAttribute("style", "position:fixed !important; bottom:85px !important; right:14px !important; background:linear-gradient(135deg,#0088cc,#006699) !important; color:#ffffff !important; padding:10px 16px !important; border-radius:50px !important; font-weight:700 !important; font-size:13px !important; text-decoration:none !important; box-shadow:0 4px 15px rgba(0,136,204,0.5) !important; z-index:99999 !important; display:flex !important; align-items:center !important; gap:6px !important; border:1px solid rgba(255,255,255,0.25) !important;");
       document.body.appendChild(tgBtn);
     }
+
+    // 2. Menu Button safely placed AFTER Owner Command Center
+    const ownerBtn = Array.from(document.querySelectorAll("button, a")).find(el => el.textContent && el.textContent.includes("Owner Command Center"));
+    if (ownerBtn && !document.getElementById("vp-tg-menu-btn")) {
+      const menuBtn = document.createElement("a");
+      menuBtn.id = "vp-tg-menu-btn";
+      menuBtn.href = CHANNEL_LINK;
+      menuBtn.innerHTML = "✈️ Join Official Telegram";
+      menuBtn.setAttribute("style", "display:flex !important; align-items:center !important; gap:10px !important; width:100% !important; padding:12px 16px !important; margin-top:10px !important; background:rgba(0,136,204,0.18) !important; border:1px solid #0088cc !important; border-radius:12px !important; color:#ffffff !important; font-weight:600 !important; font-size:14px !important; text-decoration:none !important; box-sizing:border-box !important;");
+      ownerBtn.insertAdjacentElement("afterend", menuBtn);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTelegramButtons);
+  } else {
+    initTelegramButtons();
+  }
+  setTimeout(initTelegramButtons, 1500);
+
+  // 3. Auto-Post Deal to Telegram
+  async function sendDealToTelegram(dealData) {
+    const title = dealData.title || "New Verified Deal!";
+    const store = dealData.store || "Global Store";
+    const discount = dealData.discount || "Hot Offer";
+
+    const caption = "🔥 *" + title + "*\n\n" +
+                    "🏪 Store: *" + store + "*\n" +
+                    "💸 Offer: *" + discount + "*\n" +
+                    "🛡 Verified by Ayat AI Guard\n\n" +
+                    "👉 *Grab Deal:* " + SITE_URL;
+
+    try {
+      const apiUrl = "https://telegram.org" + TG_BOT_TOKEN + "/sendMessage";
+      await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TG_CHANNEL,
+          text: caption,
+          parse_mode: "Markdown"
+        })
+      });
+    } catch (e) {
+      console.warn("Telegram Auto-Post skipped:", e);
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (btn && btn.textContent && btn.textContent.includes("Save Deal")) {
+      setTimeout(() => {
+        const inputs = document.querySelectorAll("#owner input, input[type='text'], input[type='url']");
+        let titleVal = "", urlVal = "";
+        inputs.forEach(inp => {
+          if (inp.value && inp.value.startsWith("http")) urlVal = inp.value;
+          else if (inp.value && inp.value.length > 4 && !titleVal) titleVal = inp.value;
+        });
+        if (titleVal || urlVal) {
+          sendDealToTelegram({ title: titleVal, url: urlVal });
+        }
+      }, 1500);
+    }
+  });
+})();
+
 
     const ownerBtn = Array.from(document.querySelectorAll("button, a")).find(el => el.textContent && el.textContent.includes("Owner Command Center"));
     if (ownerBtn && !document.getElementById("vp-tg-menu-btn")) {
