@@ -1317,7 +1317,7 @@ window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
   const TG_BOT_TOKEN = "9007407046:AAGI05zfWHVRnGOmTtApMUtKdMVaReKL59M";
   const TG_CHANNEL = "@velapicksdeals";
   const SITE_URL = "https://velapicksofficial-design.github.io/velapicks/";
-  const CHANNEL_LINK = "https://t.me";
+  const CHANNEL_LINK = "tg://resolve?domain=velapicksdeals";
 
   function initTelegramFeatures() {
     if (document.body && !document.getElementById("vp-tg-float")) {
