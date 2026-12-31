@@ -1,4 +1,4 @@
-const CACHE_NAME = "velapicks-pwa-v99";
+const CACHE_NAME = "velapicks-pwa-v100";
 const CORE_ASSETS = [
   "./",
   "./index.html",
