@@ -1363,3 +1363,86 @@ window.addEventListener("load", () => setTimeout(injectGoogleSeoSchema, 1200));
     }
   });
 })();
+
+// === VelaPicks Telegram Auto-Poster & Join Button (@velapicksdeals) ===
+(function() {
+  const TG_BOT_TOKEN = "9007407046:AAGI05zfWHVRnGOmTtApMUtKdMVaReKL59M";
+  const TG_CHANNEL = "@velapicksdeals";
+  const SITE_URL = "https://github.io";
+  const CHANNEL_LINK = "https://t.me";
+
+  // ১. ওয়েবসাইটে Join Telegram বাটন যুক্ত করা
+  if (!document.getElementById("vp-tg-float")) {
+    const tgBtn = document.createElement("a");
+    tgBtn.id = "vp-tg-float";
+    tgBtn.href = CHANNEL_LINK;
+    tgBtn.target = "_blank";
+    tgBtn.rel = "noopener noreferrer";
+    tgBtn.innerHTML = "✈️ Join Telegram Deals";
+    Object.assign(tgBtn.style, {
+      position: "fixed",
+      bottom: "78px",
+      right: "16px",
+      background: "linear-gradient(135deg, #0088cc, #006699)",
+      color: "#ffffff",
+      padding: "10px 16px",
+      borderRadius: "50px",
+      fontWeight: "600",
+      fontSize: "13px",
+      textDecoration: "none",
+      boxShadow: "0 4px 14px rgba(0, 136, 204, 0.4)",
+      zIndex: "9998",
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      border: "1px solid rgba(255,255,255,0.2)"
+    });
+    document.body.appendChild(tgBtn);
+  }
+
+  // ২. নতুন ডিল সেভ করলে অটোমেটিক টেলিগ্রামে পোস্ট পাঠানো
+  async function sendDealToTelegram(dealData) {
+    const title = dealData.title || "New Verified Deal!";
+    const store = dealData.store || "Global Store";
+    const discount = dealData.discount || "Hot Offer";
+
+    const caption = `🔥 *${title}*\n\n` +
+                    `🏪 Store: *${store}*\n` +
+                    `💸 Offer: *${discount}*\n` +
+                    `🛡 Verified by Ayat AI Guard\n\n` +
+                    `👉 *Grab Deal:* ${SITE_URL}`;
+
+    try {
+      const hasImage = dealData.image && dealData.image.startsWith("http");
+      const endpoint = hasImage ? "sendPhoto" : "sendMessage";
+      const payload = hasImage
+        ? { chat_id: TG_CHANNEL, photo: dealData.image, caption: caption, parse_mode: "Markdown" }
+        : { chat_id: TG_CHANNEL, text: caption, parse_mode: "Markdown" };
+
+      await fetch(`https://telegram.org{TG_BOT_TOKEN}/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.warn("Telegram Auto-Post skipped:", e);
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (btn && btn.textContent && btn.textContent.includes("Save Deal")) {
+      setTimeout(() => {
+        const inputs = document.querySelectorAll("#owner input, input[type='text'], input[type='url']");
+        let titleVal = "", urlVal = "";
+        inputs.forEach(inp => {
+          if (inp.value && inp.value.startsWith("http")) urlVal = inp.value;
+          else if (inp.value && inp.value.length > 4 && !titleVal) titleVal = inp.value;
+        });
+        if (titleVal || urlVal) {
+          sendDealToTelegram({ title: titleVal, url: urlVal });
+        }
+      }, 1500);
+    }
+  });
+})();
