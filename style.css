@@ -1295,3 +1295,84 @@ body.scroll-locked {
   .pill-btn { padding: 0 7px; font-size: 0.72rem; }
   .form-row-2, .form-row-3, .qv-grid { grid-template-columns: 1fr; }
 }
+/* ==========================================================================
+   VelaPicks — Product Card Frame Lock & Multi-Image Auto-Slider
+   ========================================================================== */
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.deal-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.deal-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  max-height: 185px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.deal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: 173px;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.35s ease;
+}
+
+.vp-card-dots {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(3, 23, 18, 0.72);
+  z-index: 3;
+}
+
+.vp-card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.45);
+}
+
+.vp-card-dot.active {
+  background: #E5C158;
+  width: 11px;
+  border-radius: 999px;
+}
+
+.deal-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px;
+}
+
+.deal-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 4px 0 6px;
+}
