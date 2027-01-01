@@ -2164,5 +2164,68 @@
       });
     }, 3000);
   })();
+  // 27. Auto-Sliding Multi-Image Engine (Home Cards + Quick View) & Clean Crop
+  (function initFullAutoSliderAndCleanView() {
+    // 1. Clean crop for Quick View modal image so phone bars never show
+    const origOpenQv = window.openQuickView;
+    window.openQuickView = function (dealId) {
+      if (typeof origOpenQv === 'function') origOpenQv(dealId);
+      const qvImg = document.getElementById('qv3dImg');
+      const stage = document.getElementById('qv3dStage');
+      if (qvImg) {
+        qvImg.style.width = '100%';
+        qvImg.style.height = '240px';
+        qvImg.style.objectFit = 'cover';
+        qvImg.style.objectPosition = 'center 42%';
+      }
+
+      const deal = getAllDisplayDeals().find(function (d) { return d && d.id === dealId; });
+      const imgs = deal && Array.isArray(deal.images) && deal.images.length > 1 ? deal.images : null;
+      if (imgs && stage && qvImg) {
+        let idx = 0;
+        const bar = document.createElement('div');
+        bar.style.cssText = 'position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:6;';
+        bar.innerHTML = imgs.map(function (_, i) {
+          return '<button type="button" style="width:22px;height:22px;border-radius:50%;border:1px solid #E5C158;background:' +
+            (i === 0 ? '#E5C158;color:#031712' : 'rgba(3,23,18,0.85);color:#F8FAFC') +
+            ';font-size:11px;font-weight:700;cursor:pointer;">' + (i + 1) + '</button>';
+        }).join('');
+        stage.appendChild(bar);
+
+        const btns = bar.querySelectorAll('button');
+        function showQvSlide(n) {
+          idx = (n + imgs.length) % imgs.length;
+          qvImg.src = imgs[idx];
+          btns.forEach(function (b, k) {
+            b.style.background = k === idx ? '#E5C158' : 'rgba(3,23,18,0.85)';
+            b.style.color = k === idx ? '#031712' : '#F8FAFC';
+          });
+        }
+        btns.forEach(function (b, k) {
+          b.onclick = function (e) { e.stopPropagation(); showQvSlide(k); };
+        });
+        clearInterval(stage._qvTimer);
+        stage._qvTimer = setInterval(function () {
+          if (!document.getElementById('qv3dImg')) { clearInterval(stage._qvTimer); return; }
+          showQvSlide(idx + 1);
+        }, 2800);
+      }
+    };
+
+    // 2. Automatic 3-second sliding loop for all multi-photo product cards
+    setInterval(function () {
+      document.querySelectorAll('#dealsGrid .deal-img-wrap[data-slider-ready="1"]').forEach(function (wrap) {
+        const imgs = safeParse(wrap.dataset.imgs, []);
+        if (imgs.length < 2) return;
+        const nextIdx = (parseInt(wrap.dataset.slideIdx || '0', 10) + 1) % imgs.length;
+        wrap.dataset.slideIdx = String(nextIdx);
+        const imgEl = wrap.querySelector('img');
+        if (imgEl) imgEl.src = imgs[nextIdx];
+        wrap.querySelectorAll('.vp-card-dot').forEach(function (dot, i) {
+          dot.classList.toggle('active', i === nextIdx);
+        });
+      });
+    }, 3000);
+  })();
 
 })();
