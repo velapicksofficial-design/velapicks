@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798820812423",
+      "title": "medicube Toner Pads Zero Pore Pad 2.0 for Exfoliation and Pore Care Dual-Textured Facial Pad with 4.5% AHA Lactic Acid, 0.45% BHA Salicylic Acid - For All, Korean Skin Care, 70 Pads, 1 Pack",
+      "store": "Amazon",
+      "category": "Beauty & Skincare",
+      "salePrice": 18.9,
+      "origPrice": 19.17,
+      "coupon": "",
+      "url": "https://link.amazon/B03sObYip",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798820794929-0.webp",
+      "claimedPct": 72,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798820558669",
       "title": "medicube Multi Balm Stick PDRN Collagen Volume, Firming Face & Body Blam Volufiline, NAD Stick Balm for the Look of Fine Lines, Under-Eyes, Neck, Plumping & Radiance for Line Care, Korean Skincare",
       "store": "Amazon",
@@ -65,7 +81,12 @@
       "isFlash": true,
       "isVerified": true,
       "coinCost": 0,
-      "expiresAt": "2027-01-13T16:20:00.000Z"
+      "expiresAt": "2027-01-13T16:20:00.000Z",
+      "images": [
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798820539523-0.webp",
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798820539523-1.webp",
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798820539523-2.webp"
+      ]
     },
     {
       "id": "vp-1798272071033",
