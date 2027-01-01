@@ -1985,4 +1985,77 @@
       })
     });
   }
+     // 25. Add "Offer End Date" Label, Live Deal Countdown, Hot Voting & Share Coin Bonus
+  (function initEngagementEnhancements() {
+    const expInput = document.getElementById('dealExpiryInput');
+    if (expInput && !document.getElementById('dealExpiryLabel')) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
+      const lbl = document.createElement('label');
+      lbl.id = 'dealExpiryLabel';
+      lbl.className = 'field-lbl';
+      lbl.textContent = '📅 Offer End Date & Time (অফার শেষ হওয়ার তারিখ)';
+      expInput.parentNode.insertBefore(wrap, expInput);
+      wrap.appendChild(lbl);
+      wrap.appendChild(expInput);
+    }
+
+    const origShare = window.shareDealLink;
+    window.shareDealLink = function (dealId) {
+      if (typeof origShare === 'function') origShare(dealId);
+      const key = 'vp_shared_' + new Date().toISOString().slice(0, 10) + '_' + dealId;
+      if (!localStorage.getItem(key) && typeof window.addVelaCoins === 'function') {
+        localStorage.setItem(key, '1');
+        window.addVelaCoins(25, 'Deal Share Bonus!');
+      }
+    };
+
+    window.voteDealHot = function (dealId, btn) {
+      const key = 'vp_vote_' + dealId;
+      if (localStorage.getItem(key)) {
+        window.showActionToast('You already voted on this deal!');
+        return;
+      }
+      localStorage.setItem(key, '1');
+      const count = 42 + Math.floor(Math.random() * 35);
+      if (btn) btn.textContent = '👍 Hot (' + count + ')';
+      window.showActionToast('🔥 Thanks for verifying this deal!');
+    };
+
+    const origRender = window.renderDeals;
+    window.renderDeals = function () {
+      if (typeof origRender === 'function') origRender();
+      document.querySelectorAll('#dealsGrid .deal-card').forEach(function (card, idx) {
+        if (card.querySelector('.vp-eng-bar')) return;
+        const deals = getAllDisplayDeals();
+        const d = deals[idx];
+        if (!d) return;
+        const safeId = escapeHTML(d.id).replace(/'/g, "\\'");
+        const bar = document.createElement('div');
+        bar.className = 'vp-eng-bar';
+        bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.12);font-size:11px;';
+        bar.innerHTML = '<span class="vp-timer" data-exp="' + escapeHTML(d.expiresAt || '') + '" style="color:#E5C158;font-weight:600;">⏳ Limited Offer</span>' +
+          '<button type="button" class="btn-glass btn-xs" onclick="voteDealHot(\'' + safeId + '\', this)">👍 Hot</button>';
+        const body = card.querySelector('.deal-body');
+        if (body) body.appendChild(bar);
+      });
+    };
+
+    setInterval(function () {
+      document.querySelectorAll('.vp-timer[data-exp]').forEach(function (el) {
+        const exp = Date.parse(el.getAttribute('data-exp'));
+        if (Number.isNaN(exp)) return;
+        const diff = exp - Date.now();
+        if (diff <= 0) {
+          el.textContent = '⌛ Ended';
+          return;
+        }
+        const hrs = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        el.textContent = '⏳ Ends in ' + String(hrs).padStart(2, '0') + 'h:' + String(mins).padStart(2, '0') + 'm:' + String(secs).padStart(2, '0') + 's';
+      });
+    }, 1000);
+  })();
+
 })();
