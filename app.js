@@ -2227,5 +2227,74 @@
       });
     }, 3000);
   })();
+  // 28. Multi-Language Live Deal Breaking News Ticker + Footer Privacy Policy Link
+  (function initNewsTickerAndFooterPolicy() {
+    // 1. Add Privacy Policy link to the bottom trust strip automatically
+    const trustStrip = document.querySelector('.trust-footer-strip');
+    if (trustStrip && !document.getElementById('footerPrivacyLink')) {
+      const a = document.createElement('a');
+      a.id = 'footerPrivacyLink';
+      a.href = 'privacy/';
+      a.className = 'trust-item';
+      a.style.cssText = 'text-decoration:none;color:#E5C158;font-weight:700;';
+      a.textContent = '📜 Privacy Policy & Disclosure';
+      trustStrip.appendChild(a);
+    }
+
+    // 2. Multilingual Urgent Announcement Labels (8 Languages)
+    const TICKER_I18N = {
+      en: { badge: '🚨 URGENT ALERT', ending: 'Ending Soon:', hot: 'Top Verified Drop:' },
+      bn: { badge: '🚨 জরুরি ঘোষণা', ending: 'অফার শেষ হচ্ছে:', hot: 'সেরা ভেরিফায়েড ডিল:' },
+      ar: { badge: '🚨 إعلان عاجل', ending: 'ينتهي قريباً:', hot: 'أفضل عرض موثق:' },
+      es: { badge: '🚨 AVISO URGENTE', ending: 'Termina pronto:', hot: 'Mejor oferta:' },
+      fr: { badge: '🚨 ANNONCE URGENTE', ending: 'Se termine bientôt:', hot: 'Meilleure offre:' },
+      pt: { badge: '🚨 AVISO URGENTE', ending: 'Termina em breve:', hot: 'Melhor oferta:' },
+      hi: { badge: '🚨 जरूरी सूचना', ending: 'जल्द समाप्त:', hot: 'शीर्ष सत्यापित डील:' },
+      de: { badge: '🚨 EILMELDUNG', ending: 'Endet bald:', hot: 'Top-Angebot:' }
+    };
+
+    if (!document.getElementById('vpTickerStyle')) {
+      const st = document.createElement('style');
+      st.id = 'vpTickerStyle';
+      st.textContent = '@keyframes vpMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}} #vpTickerTrack:hover{animation-play-state:paused;}';
+      document.head.appendChild(st);
+    }
+
+    function renderUrgentNewsTicker() {
+      const hero = document.getElementById('heroSlider');
+      if (!hero) return;
+      let bar = document.getElementById('vpUrgentTickerBar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'vpUrgentTickerBar';
+        bar.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border-radius:10px;background:rgba(10,54,42,0.85);border:1px solid rgba(229,193,88,0.42);overflow:hidden;font-size:12.5px;';
+        hero.insertAdjacentElement('afterend', bar);
+      }
+
+      const lang = localStorage.getItem(STORAGE.LANG) || 'en';
+      const dict = TICKER_I18N[lang] || TICKER_I18N.en;
+      const deals = getAllDisplayDeals().filter(function (d) { return d && !isDealExpired(d); });
+
+      const headlines = deals.slice(0, 6).map(function (d) {
+        const sale = Number(d.salePrice) || 0;
+        const orig = Number(d.origPrice) || sale;
+        const pct = orig > sale ? Math.round(((orig - sale) / orig) * 100) : 0;
+        const prefix = d.isFlash ? dict.ending : dict.hot;
+        return '⚡ ' + prefix + ' ' + escapeHTML(d.title) + ' (' + escapeHTML(d.store) + ' • ' + window.formatPrice(sale) + (pct > 0 ? ' -' + pct + '% OFF' : '') + ')';
+      });
+
+      const line = headlines.length ? headlines.join('   ✦   ') : '⚡ Verified Global Deals & Exclusive Promo Codes Updated Live!';
+      bar.innerHTML = '<span style="flex-shrink:0;background:#DC2626;color:#fff;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap;">' + dict.badge + '</span>' +
+        '<div style="overflow:hidden;flex:1;white-space:nowrap;"><div id="vpTickerTrack" style="display:inline-block;padding-left:10px;animation:vpMarquee 26s linear infinite;color:#F8FAFC;font-weight:600;">' +
+        line + '   ✦   ' + line + '</div></div>';
+    }
+
+    setTimeout(renderUrgentNewsTicker, 400);
+    const origSetLang = window.setLanguage;
+    window.setLanguage = function (code, silent) {
+      if (typeof origSetLang === 'function') origSetLang(code, silent);
+      renderUrgentNewsTicker();
+    };
+  })();
 
 })();
