@@ -2,7 +2,7 @@
    VelaPicks — Smart Auto-Updating Service Worker (sw.js)
    Network-First for Live Code & Deals + Instant Offline PWA Fallback
    ========================================================================== */
-const CACHE_NAME = "velapicks-pwa-v103";
+const CACHE_NAME = "velapicks-pwa-v104";
 const CORE_ASSETS = [
   "./",
   "./index.html",
