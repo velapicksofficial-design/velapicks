@@ -2057,5 +2057,112 @@
       });
     }, 1000);
   })();
+  // 26. Smart Mobile Screenshot Auto-Crop + Multi-Image Auto-Slider Engine
+  (function initMultiImageSliderAndCrop() {
+    let pendingGalleryUrls = [];
+
+    // Override WebP compressor to auto-crop tall mobile screenshots into clean 1:1 product frames
+    compressFileToWebpBase64 = function (file, maxDim, quality) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = function () {
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            // If tall mobile screenshot (height > 1.35x width), crop top/bottom phone bars
+            if (sh > sw * 1.35) {
+              const cropSize = sw;
+              sy = Math.max(0, Math.round((sh - cropSize) * 0.42));
+              sh = Math.min(img.height - sy, cropSize);
+            }
+            const outSize = Math.min(maxDim || 800, Math.max(sw, sh));
+            const canvas = document.createElement('canvas');
+            canvas.width = outSize;
+            canvas.height = Math.round((sh * outSize) / sw);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/webp', quality || 0.82).split(',')[1]);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+
+    // Capture multiple uploaded WebP images for the current deal
+    const origWebpUpload = window.handleWebpUpload;
+    window.handleWebpUpload = async function (fileList) {
+      pendingGalleryUrls = [];
+      if (typeof origWebpUpload === 'function') {
+        await origWebpUpload(fileList);
+      }
+      const imgInput = document.getElementById('dealImgInput');
+      if (imgInput && imgInput.value && fileList && fileList.length > 1) {
+        const base = imgInput.value.replace(/-0\.webp$/, '');
+        for (let i = 0; i < fileList.length; i++) {
+          pendingGalleryUrls.push(base + '-' + i + '.webp');
+        }
+        const st = document.getElementById('webpUploadStatus');
+        if (st) st.textContent = '✅ ' + pendingGalleryUrls.length + ' photos linked for auto-sliding!';
+      }
+    };
+
+    // Attach gallery array when saving a new deal
+    const origSaveDeal = window.saveOwnerDeal;
+    window.saveOwnerDeal = async function (e) {
+      const galleryCopy = pendingGalleryUrls.slice();
+      pendingGalleryUrls = [];
+      if (typeof origSaveDeal === 'function') {
+        await origSaveDeal(e);
+      }
+      if (galleryCopy.length > 1 && siteData.deals && siteData.deals[0]) {
+        siteData.deals[0].images = galleryCopy;
+        saveLocalData(true);
+        renderDeals();
+        if (ghConfig.ghToken) await window.syncNow(false);
+      }
+    };
+
+    // Render dots & auto-slide cards that have multiple images
+    const prevRender = window.renderDeals;
+    window.renderDeals = function () {
+      if (typeof prevRender === 'function') prevRender();
+      const visible = getAllDisplayDeals().filter(function (d) { return d && !isDealExpired(d); });
+      document.querySelectorAll('#dealsGrid .deal-card').forEach(function (card, idx) {
+        const d = visible[idx];
+        const imgs = d && Array.isArray(d.images) && d.images.length > 1 ? d.images : null;
+        const wrap = card.querySelector('.deal-img-wrap');
+        if (!imgs || !wrap || wrap.dataset.sliderReady) return;
+        wrap.dataset.sliderReady = '1';
+        wrap.dataset.imgs = JSON.stringify(imgs);
+        wrap.dataset.slideIdx = '0';
+
+        const dots = document.createElement('div');
+        dots.className = 'vp-card-dots';
+        dots.innerHTML = imgs.map(function (_, i) {
+          return '<span class="vp-card-dot' + (i === 0 ? ' active' : '') + '"></span>';
+        }).join('');
+        wrap.appendChild(dots);
+      });
+    };
+
+    setInterval(function () {
+      document.querySelectorAll('#dealsGrid .deal-img-wrap[data-slider-ready="1"]').forEach(function (wrap) {
+        const imgs = safeParse(wrap.dataset.imgs, []);
+        if (imgs.length < 2) return;
+        const nextIdx = ((parseInt(wrap.dataset.slideIdx || '0', 10) + 1) % imgs.length);
+        wrap.dataset.slideIdx = String(nextIdx);
+        const imgEl = wrap.querySelector('img');
+        if (imgEl) imgEl.src = imgs[nextIdx];
+        wrap.querySelectorAll('.vp-card-dot').forEach(function (dot, i) {
+          dot.classList.toggle('active', i === nextIdx);
+        });
+      });
+    }, 3000);
+  })();
 
 })();
