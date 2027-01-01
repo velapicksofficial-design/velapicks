@@ -1,0 +1,25 @@
+{
+  "name": "VelaPicks Admin — Command Center",
+  "short_name": "VelaPicks Admin",
+  "description": "Private Owner Command Center for VelaPicks Deals, Analytics, GitHub Sync & Telegram Auto-Post.",
+  "start_url": "/velapicks/admin/",
+  "scope": "/velapicks/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#031712",
+  "theme_color": "#031712",
+  "icons": [
+    {
+      "src": "/velapicks/assets/admin-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/velapicks/assets/admin-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
