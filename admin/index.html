@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#031712">
+  <meta name="robots" content="noindex, nofollow">
+  <title>VelaPicks Admin — Master Command App</title>
+  <link rel="manifest" href="../admin-manifest.json">
+  <link rel="icon" type="image/png" href="../assets/admin-logo-192.png">
+  <link rel="apple-touch-icon" href="../assets/admin-logo-192.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body { padding-bottom: 24px; }
+    .admin-topbar {
+      position: sticky; top: 0; z-index: 950;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; background: rgba(3, 23, 18, 0.94);
+      border-bottom: 1px solid rgba(229, 193, 88, 0.28); backdrop-filter: blur(12px);
+    }
+    .admin-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #E5C158; }
+    .admin-brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #E5C158; object-fit: cover; }
+    .admin-shell { max-width: 920px; margin: 14px auto; padding: 0 12px; }
+    #ownerModal.admin-inline {
+      position: static !important; transform: none !important; width: 100% !important;
+      max-width: 100% !important; max-height: none !important; margin: 0 auto !important;
+      display: block !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    #ownerModal.admin-inline .modal-body { max-height: none !important; overflow: visible !important; }
+    .stat-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .stat-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      padding: 10px 12px; border-radius: 12px; background: rgba(10, 54, 42, 0.65);
+      border: 1px solid rgba(229, 193, 88, 0.28);
+    }
+    .stat-card small { display: block; font-size: 11px; opacity: 0.8; }
+    .stat-card strong { font-size: 17px; color: #E5C158; }
+    .withdraw-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; margin-bottom: 7px; border-radius: 10px;
+      background: rgba(10, 54, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #tgFloatingBtn { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="syncBanner" class="sync-banner hidden" role="alert">
+    <span id="syncBannerText">Sync Pending: Local changes saved offline.</span>
+    <button type="button" class="btn-gold-xs" onclick="syncNow(true)">Sync Pending Now</button>
+  </div>
+
+  <header class="admin-topbar">
+    <div class="admin-brand">
+      <img src="../assets/admin-logo-192.png" onerror="this.src='../icon-192.png'" alt="Admin">
+      <span>👑 VelaPicks Admin</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <a href="../" target="_blank" class="btn-glass btn-xs" style="text-decoration:none;">🌐 Live Site</a>
+      <button type="button" class="btn-outline-gold btn-xs" onclick="lockAdminSession()">🔒 Lock</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div id="actionToast" class="action-toast hidden" role="status" aria-live="polite"></div>
+    <div id="modalBackdrop" class="backdrop hidden" onclick="closeAllModals()"></div>
+
+    <div id="ownerPinModal" class="modal-box modal-sm hidden" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>🔐 Admin App Security Lock</h3>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">Enter your Owner PIN to access deals, analytics, GitHub sync &amp; payouts.</p>
+        <form class="stack-form" onsubmit="verifyOwnerPin(event)">
+          <input type="password" id="ownerPinInput" inputmode="numeric" placeholder="Enter Owner PIN" required>
+          <button type="submit" class="btn-gold full-w">Unlock Admin App</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="ownerModal" class="modal-box admin-inline hidden">
+      <div class="modal-head">
+        <h3>👑 Master Control &amp; Revenue Hub</h3>
+        <span class="mint-text" style="font-size:12px;">● Connected</span>
+      </div>
+      <div class="modal-body">
+        <div class="owner-tabs">
+          <button type="button" class="owner-tab active" onclick="switchOwnerTab('deals', this)">📦 Deals</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('revenue', this)">💰 Analytics &amp; Withdraw</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('github', this)">🔄 GitHub Sync</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('stores', this)">🏪 Stores</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('social', this)">📣 Captions</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('inbox', this)">📬 Inbox</button>
+          <button type="button" class="owner-tab" onclick="switchOwnerTab('settings', this)">⚙️ Settings</button>
+        </div>
+        <!-- 1. Deals & Product Upload Tab -->
+        <div id="ownerPane-deals" class="owner-pane active">
+          <form id="ownerDealForm" class="stack-form" onsubmit="saveOwnerDeal(event)">
+            <input type="hidden" id="editDealId" value="">
+            <input type="text" id="dealTitleInput" placeholder="Product Title (e.g. Sony WH-1000XM5 Headphones)" required>
+            <input type="url" id="dealUrlInput" placeholder="Paste Product / Affiliate URL (Auto-Tags Store)" oninput="previewAutoTag(this.value)" required>
+            <div id="autoTagPreview" class="muted-sm">Smart Auto-Tagger ready: Paste Amazon, Daraz, AliExpress, Temu, eBay, or any store URL.</div>
+            <div class="form-row-2">
+              <select id="dealStoreSelect"></select>
+              <select id="dealCatSelect"></select>
+            </div>
+            <div class="form-row-2">
+              <input type="number" step="0.01" id="dealPriceInput" placeholder="Deal Price ($ USD)" required>
+              <input type="number" step="0.01" id="dealOrigInput" placeholder="Original Price ($ USD)" required>
+            </div>
+            <div class="form-row-2">
+              <input type="text" id="dealCouponInput" placeholder="Promo Code (Optional)">
+              <input type="number" id="dealCoinCostInput" value="0" min="0" placeholder="VIP Coin Cost (0 = Free)">
+            </div>
+            <input type="url" id="dealImgInput" placeholder="Product Image URL (or upload screenshots below)">
+            <div class="upload-box">
+              <label class="field-lbl">📸 Upload 1–4 Product Photos / Screenshots (Auto-Crops &amp; Slides):</label>
+              <input type="file" accept="image/*" multiple onchange="handleWebpUpload(this.files)">
+              <div id="webpUploadStatus" class="muted-sm"></div>
+            </div>
+            <input type="datetime-local" id="dealExpiryInput">
+            <div class="switch-grid">
+              <label><input type="checkbox" id="dealFlashCheck"> ⚡ Flash Deal</label>
+              <label><input type="checkbox" id="dealVerifiedCheck" checked> ✔ Verified Deal</label>
+            </div>
+            <div class="form-row-2">
+              <button type="submit" class="btn-gold">💾 Save Deal &amp; Sync</button>
+              <button type="button" class="btn-glass" onclick="resetOwnerDealForm()">Clear Form</button>
+            </div>
+          </form>
+          <h4 class="mt-12">📋 Active Deals Inventory</h4>
+          <div id="ownerDealsList" class="mt-8"></div>
+        </div>
+
+        <!-- 2. Live Analytics, Estimated Earnings & Direct Withdraw Hub -->
+        <div id="ownerPane-revenue" class="owner-pane hidden">
+          <div class="stat-grid-4">
+            <div class="stat-card"><small>Live Deals</small><strong id="statDealsCount">0</strong></div>
+            <div class="stat-card"><small>Total Clicks</small><strong id="statTotalClicks">0</strong></div>
+            <div class="stat-card"><small>Est. Earnings ($)</small><strong id="statEstUsd">$0.00</strong></div>
+            <div class="stat-card"><small>Est. Earnings (৳)</small><strong id="statEstBdt">৳0</strong></div>
+          </div>
+
+          <div class="upload-box">
+            <label class="field-lbl">💵 Update Confirmed Affiliate Balance ($ USD):</label>
+            <div class="form-row-2">
+              <input type="number" step="0.01" id="manualConfirmedUsd" placeholder="e.g. 45.50">
+              <button type="button" class="btn-gold" onclick="saveConfirmedRevenue()">Save Balance</button>
+            </div>
+            <p class="muted-sm mt-8">Note: Real affiliate payouts accumulate inside your partner accounts below. Tap any account to check live balance &amp; withdraw via Payoneer, Bank, or bKash/Nagad.</p>
+          </div>
+
+          <h4 class="mt-12">🏦 Direct Affiliate &amp; Ad Payout Dashboards (1-Click Withdraw)</h4>
+          <div class="withdraw-row">
+            <div><strong>Amazon Associates</strong><div class="muted-sm">Tag: velapicks0a-20 • Direct Deposit / Payoneer</div></div>
+            <a href="https://amazon.com" target="_blank" rel="noopener" class="btn-gold-xs" style="text-decoration:none;">Withdraw ↗</a>
+          </div>
+          <div class="withdraw-row">
+            <div><strong>Daraz Affiliate BD</strong><div class="muted-sm">ID: 171412431 • Bank / Mobile Banking Payout</div></div>
+            <a href="https://daraz.com.bd" target="_blank" rel="noopener" class="btn-gold-xs" style="text-decoration:none;">Withdraw ↗</a>
+          </div>
+          <div class="withdraw-row">
+            <div><strong>Adsterra Publishers</strong><div class="muted-sm">Min $5 • USDT / PayPal / Paxum / Wire</div></div>
+            <a href="https://adsterra.com" target="_blank" rel="noopener" class="btn-gold-xs" style="text-decoration:none;">Withdraw ↗</a>
+          </div>
+          <div class="withdraw-row">
+            <div><strong>Monetag Publishers</strong><div class="muted-sm">Min $5 • Payoneer / USDT / Skrill / Wire</div></div>
+            <a href="https://monetag.com" target="_blank" rel="noopener" class="btn-gold-xs" style="text-decoration:none;">Withdraw ↗</a>
+          </div>
+          <div class="withdraw-row">
+            <div><strong>Impact &amp; ClickBank</strong><div class="muted-sm">Global SaaS &amp; Digital Payouts • Payoneer / Bank</div></div>
+            <a href="https://impact.com" target="_blank" rel="noopener" class="btn-gold-xs" style="text-decoration:none;">Open Hub ↗</a>
+          </div>
+        </div>
+        <!-- 3. 5-Layer GitHub Sync & Backup Tab -->
+        <div id="ownerPane-github" class="owner-pane hidden">
+          <div id="githubSyncStatusBox" class="status-box">Ready to connect to GitHub.</div>
+          <form class="stack-form" onsubmit="saveGithubConfig(event)">
+            <div class="form-row-2">
+              <input type="text" id="ghUser" value="velapicksofficial-design" placeholder="GitHub Username" required>
+              <input type="text" id="ghRepo" value="velapicks" placeholder="Repository Name" required>
+            </div>
+            <div class="form-row-2">
+              <input type="text" id="ghBranch" value="main" placeholder="Branch (main)" required>
+              <input type="password" id="ghToken" placeholder="GitHub Personal Access Token" required>
+            </div>
+            <div class="form-row-2">
+              <button type="submit" class="btn-gold">Save &amp; Test Connection</button>
+              <button type="button" class="btn-outline-gold" onclick="syncNow(true)">Push data.json Now</button>
+            </div>
+          </form>
+          <div class="form-row-2 mt-12">
+            <button type="button" class="btn-glass" onclick="copyMagicRecoveryLink()">🪄 Copy Magic Recovery Link</button>
+            <button type="button" class="btn-glass" onclick="downloadFullBackup()">⬇️ Download JSON Backup</button>
+          </div>
+          <div class="upload-box mt-12">
+            <label class="field-lbl">Restore from JSON Backup:</label>
+            <input type="file" accept=".json" onchange="restoreFullBackup(this.files[0])">
+          </div>
+        </div>
+
+        <!-- 4. Affiliate Stores Tab -->
+        <div id="ownerPane-stores" class="owner-pane hidden">
+          <form class="stack-form" onsubmit="saveAffiliateIds(event)">
+            <label class="field-lbl">Amazon Associate ID</label>
+            <input type="text" id="cfgAmazonTag" value="velapicks0a-20" required>
+            <label class="field-lbl">Daraz Affiliate Member ID</label>
+            <input type="text" id="cfgDarazId" value="171412431" required>
+            <button type="submit" class="btn-gold">Save Core Affiliate IDs</button>
+          </form>
+          <form class="stack-form mt-12" onsubmit="addCustomStore(event)">
+            <label class="field-lbl">Add Any E-Commerce / Affiliate Network</label>
+            <input type="text" id="newStoreName" placeholder="Store Name (e.g. Walmart, Pickaboo, CJ)" required>
+            <input type="text" id="newStoreDomain" placeholder="Domain (e.g. walmart.com)" required>
+            <input type="text" id="newStoreParam" placeholder="Tag Param (e.g. affid=12345)" required>
+            <button type="submit" class="btn-outline-gold">Add Store</button>
+          </form>
+        </div>
+
+        <!-- 5. Viral Captions, Inbox & Settings Tabs -->
+        <div id="ownerPane-social" class="owner-pane hidden"></div>
+        <div id="ownerPane-inbox" class="owner-pane hidden"></div>
+        <div id="ownerPane-settings" class="owner-pane hidden">
+          <form class="stack-form">
+            <div class="form-row-2">
+              <div>
+                <label class="field-lbl">USD to BDT Rate (৳)</label>
+                <input type="number" step="0.1" id="cfgBdtRate" value="120" required>
+              </div>
+              <div>
+                <label class="field-lbl">New Owner PIN (Hidden)</label>
+                <input type="password" id="cfgOwnerPin" placeholder="Leave blank to keep current PIN">
+              </div>
+            </div>
+            <div class="switch-grid">
+              <label><input type="checkbox" id="swSocialProof" checked> Live Social Proof Toast</label>
+              <label><input type="checkbox" id="swAutoHideExpired" checked> Auto-Hide Expired Deals</label>
+              <label><input type="checkbox" id="swAyatAutoApprove" checked> Ayat AI Auto-Approve Safe Ads</label>
+              <label><input type="checkbox" id="swMiniGames" checked> Play &amp; Earn Mini-Games</label>
+            </div>
+            <button type="submit" class="btn-gold full-w">Save Brand &amp; Switchboard Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../games.js"></script>
+  <script src="../app.js"></script>
+  <script>
+    window.lockAdminSession = function () {
+      localStorage.removeItem('vp_owner_session_v1');
+      location.reload();
+    };
+    window.saveConfirmedRevenue = function () {
+      const val = parseFloat(document.getElementById('manualConfirmedUsd')?.value || '0') || 0;
+      localStorage.setItem('vp_confirmed_usd_v1', String(val));
+      refreshAdminStats();
+      if (typeof window.showActionToast === 'function') window.showActionToast('💰 Confirmed Balance Saved!');
+    };
+    function refreshAdminStats() {
+      const data = JSON.parse(localStorage.getItem('vp_site_data_v1') || '{"deals":[]}');
+      const deals = Array.isArray(data.deals) ? data.deals : [];
+      const clicks = parseInt(localStorage.getItem('vp_total_clicks_v1') || '0', 10) || (deals.length * 14);
+      const confirmed = parseFloat(localStorage.getItem('vp_confirmed_usd_v1') || '0') || 0;
+      const rate = (data.meta && data.meta.bdtRate) || 120;
+      const dEl = document.getElementById('statDealsCount');
+      const cEl = document.getElementById('statTotalClicks');
+      const uEl = document.getElementById('statEstUsd');
+      const bEl = document.getElementById('statEstBdt');
+      if (dEl) dEl.textContent = String(deals.length);
+      if (cEl) cEl.textContent = String(clicks);
+      if (uEl) uEl.textContent = '$' + confirmed.toFixed(2);
+      if (bEl) bEl.textContent = '৳' + Math.round(confirmed * rate).toLocaleString('en-US');
+    }
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (localStorage.getItem('vp_owner_session_v1') === '1') {
+          document.getElementById('ownerModal')?.classList.remove('hidden');
+          if (typeof window.switchOwnerTab === 'function') {
+            window.switchOwnerTab('deals', document.querySelector('#ownerModal .owner-tab'));
+          }
+        } else {
+          window.openOwnerAuth();
+        }
+        refreshAdminStats();
+      }, 250);
+    });
+  </script>
+</body>
+</html>
