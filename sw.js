@@ -1,9 +1,3 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12619126
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
 * ==========================================================================
    VelaPicks — Smart Auto-Updating Service Worker (sw.js)
    Network-First for Live Code & Deals + Instant Offline PWA Fallback
