@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798896464943",
+      "title": "Ninja Fresh Brew Coffee Maker, 12 Cup Glass Carafe, Stainless Steel, CE251 Programmable, Classic & Rich brew, 70-oz. Removable Water Reservoir, Small Batch, 24-hr Delay Brew, Adjustable Warming Plate",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 89.99,
+      "origPrice": 99.99,
+      "coupon": "",
+      "url": "https://link.amazon/B0bivmHkr",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798896442878-0.webp",
+      "claimedPct": 72,
+      "isFlash": true,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-01-13T17:59:00.000Z"
+    },
+    {
       "id": "vp-1798820812423",
       "title": "medicube Toner Pads Zero Pore Pad 2.0 for Exfoliation and Pore Care Dual-Textured Facial Pad with 4.5% AHA Lactic Acid, 0.45% BHA Salicylic Acid - For All, Korean Skin Care, 70 Pads, 1 Pack",
       "store": "Amazon",
