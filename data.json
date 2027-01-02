@@ -65,7 +65,12 @@
       "isFlash": true,
       "isVerified": true,
       "coinCost": 0,
-      "expiresAt": "2027-01-13T17:59:00.000Z"
+      "expiresAt": "2027-01-13T17:59:00.000Z",
+      "images": [
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798896442878-0.webp",
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798896442878-1.webp",
+        "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798896442878-2.webp"
+      ]
     },
     {
       "id": "vp-1798820812423",
