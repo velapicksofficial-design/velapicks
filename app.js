@@ -2382,7 +2382,7 @@
       const price = document.getElementById("dealPriceInput")?.value || "";
       const origPrice = document.getElementById("dealOrigInput")?.value || "";
       const coupon = document.getElementById("dealCouponInput")?.value || "No Code Needed";
-      const img = document.getElementById("dealImgInput")?.value || "";
+      const img = document.getElementById("dealImgInput")?.value || SITE_URL + "hero1.jpg";
       const store = document.getElementById("dealStoreSelect")?.value || "Global Store";
       const category = document.getElementById("dealCatSelect")?.value || "Deals";
 
