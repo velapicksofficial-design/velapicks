@@ -52,6 +52,22 @@
   ],
   "deals": [
     {
+      "id": "vp-1798901076548",
+      "title": "Amaste Drip Coffee Maker, Coffee Machine with 25 Oz Glass Coffee Pot, Retro Style Coffee Maker with Reusable Filter & Three Brewing Modes, Warming Plate, Matcha Green",
+      "store": "Amazon",
+      "category": "Electronics & Audio",
+      "salePrice": 69.99,
+      "origPrice": 69.99,
+      "coupon": "",
+      "url": "https://link.amazon/B00NRBcIi",
+      "image": "https://raw.githubusercontent.com/velapicksofficial-design/velapicks/main/assets/deal-1798901059009-0.webp",
+      "claimedPct": 72,
+      "isFlash": false,
+      "isVerified": true,
+      "coinCost": 0,
+      "expiresAt": "2027-12-31T23:59:59Z"
+    },
+    {
       "id": "vp-1798896464943",
       "title": "Ninja Fresh Brew Coffee Maker, 12 Cup Glass Carafe, Stainless Steel, CE251 Programmable, Classic & Rich brew, 70-oz. Removable Water Reservoir, Small Batch, 24-hr Delay Brew, Adjustable Warming Plate",
       "store": "Amazon",
