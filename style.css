@@ -1490,3 +1490,15 @@ body.scroll-locked {
 .vp-card-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(248, 250, 252, 0.5); border: none; padding: 0; cursor: pointer; }
 .vp-card-dot.active { background: var(--accent-gold); width: 18px; border-radius: 999px; }
 .btn-xs { padding: 4px 8px; font-size: 0.72rem; }
+/* === URGENT NEWS TICKER SPEED CONTROL (SLOW & READABLE) === */
+#vpTickerTrack,
+.urgent-ticker-track,
+.news-ticker-track {
+  animation-duration: 45s !important;
+}
+
+#vpTickerTrack:hover,
+.urgent-ticker-track:hover,
+.news-ticker-track:hover {
+  animation-play-state: paused !important;
+}
