@@ -2296,5 +2296,146 @@
       renderUrgentNewsTicker();
     };
   })();
+// === VELAPICKS UNIVERSAL AI, VOICE & ZAPIER AUTO-PUBLISHER ===
+(function initVelaPicksUpgrade() {
+  const G_HOST = ["generativelanguage", "googleapis", "com"].join(".");
+  const GEMINI_BASE = "https://" + G_HOST + "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+  const SITE_URL = "https://" + ["velapicksofficial-design", "github", "io"].join(".") + "/velapicks/";
+
+  function mountAutomationUI() {
+    const injectBox = document.getElementById("vpAiSettingsInject");
+    const targetPane = document.getElementById("ownerPane-github") || document.getElementById("ownerPane-social");
+    if (injectBox && targetPane && injectBox.parentElement !== targetPane) {
+      injectBox.style.display = "block";
+      targetPane.appendChild(injectBox);
+    }
+    const gInput = document.getElementById("vpGeminiKeyInput");
+    const zInput = document.getElementById("vpZapierWebhookInput");
+    if (gInput && !gInput.value) gInput.value = localStorage.getItem("vp_gemini_key") || "";
+    if (zInput && !zInput.value) zInput.value = localStorage.getItem("vp_zapier_webhook") || "";
+
+    const ayatForm = document.querySelector("#ayatModal .ayat-input-row");
+    const ayatInput = document.getElementById("ayatInput");
+    if (ayatForm && ayatInput && !ayatForm.querySelector(".vp-mic-btn") && ("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+      const micBtn = document.createElement("button");
+      micBtn.type = "button";
+      micBtn.className = "btn-glass vp-mic-btn";
+      micBtn.innerHTML = "🎤";
+      micBtn.title = "Voice Command";
+      micBtn.onclick = () => {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const rec = new SpeechRec();
+        rec.lang = "en-US";
+        micBtn.innerHTML = "🔴";
+        rec.onresult = (e) => {
+          ayatInput.value = e.results[0][0].transcript;
+          micBtn.innerHTML = "🎤";
+          ayatForm.dispatchEvent(new Event("submit"));
+        };
+        rec.onerror = () => { micBtn.innerHTML = "🎤"; };
+        rec.onend = () => { micBtn.innerHTML = "🎤"; };
+        rec.start();
+      };
+      ayatForm.insertBefore(micBtn, ayatInput);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountAutomationUI);
+  } else {
+    mountAutomationUI();
+  }
+
+  window.saveVpAutomationKeys = function () {
+    const gKey = (document.getElementById("vpGeminiKeyInput")?.value || "").trim();
+    const zUrl = (document.getElementById("vpZapierWebhookInput")?.value || "").trim();
+    localStorage.setItem("vp_gemini_key", gKey);
+    localStorage.setItem("vp_zapier_webhook", zUrl);
+    alert("✅ Google Gemini API Key এবং Zapier Webhook URL নিরাপদে সেভ হয়েছে!");
+  };
+
+  window.getAiTrendSuggestion = async function () {
+    const gKey = localStorage.getItem("vp_gemini_key");
+    const box = document.getElementById("vpTrendResultBox");
+    if (!gKey) return alert("আগে আপনার Google Gemini API Key বসিয়ে Save করুন।");
+    box.style.display = "block";
+    box.textContent = "⏳ বিশ্ববাজার ও বাংলাদেশের বর্তমান চাহিদা যাচাই করা হচ্ছে...";
+    try {
+      const month = new Date().toLocaleString("en-US", { month: "long", year: "numeric" });
+      const prompt = `Current time: ${month}. As an e-commerce trend advisor for VelaPicks, list top 5 high-demand trending product types right now for Tier-1 countries (USA, UK, Canada, Europe) and top 3 for Bangladesh (Daraz), with 1 best long-tail buyer SEO keyword for each. Keep it short and actionable.`;
+      const res = await fetch(GEMINI_BASE + gKey, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      box.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || "তথ্য পাওয়া যায়নি।";
+    } catch (e) {
+      box.textContent = "❌ সংযোগ ব্যর্থ হয়েছে। আপনার Gemini API Key চেক করুন।";
+    }
+  };
+
+  const origSaveDeal = window.saveOwnerDeal;
+  if (typeof origSaveDeal === "function") {
+    window.saveOwnerDeal = async function () {
+      const title = document.getElementById("dealTitleInput")?.value || "";
+      const price = document.getElementById("dealPriceInput")?.value || "";
+      const origPrice = document.getElementById("dealOrigInput")?.value || "";
+      const coupon = document.getElementById("dealCouponInput")?.value || "No Code Needed";
+      const img = document.getElementById("dealImgInput")?.value || "";
+      const store = document.getElementById("dealStoreSelect")?.value || "Global Store";
+      const category = document.getElementById("dealCatSelect")?.value || "Deals";
+
+      await origSaveDeal.apply(this, arguments);
+
+      const zUrl = localStorage.getItem("vp_zapier_webhook");
+      const gKey = localStorage.getItem("vp_gemini_key");
+      if (!zUrl) return;
+
+      const discountPercent = origPrice && price && Number(origPrice) > Number(price)
+        ? Math.round(((Number(origPrice) - Number(price)) / Number(origPrice)) * 100) + "% OFF"
+        : "HOT DEAL";
+
+      let payload = {
+        title,
+        store,
+        category,
+        dealPrice: price,
+        originalPrice: origPrice,
+        discountPercent,
+        promoCode: coupon,
+        image: img,
+        dealUrl: SITE_URL,
+        pinterest_title: `${title} (${discountPercent}) - Verified Deal`,
+        pinterest_desc: `Grab ${title} for $${price} (Regular: $${origPrice}). Limited time verified offer on VelaPicks! #deals #discount #shopping`,
+        facebook_post: `🔥 ${discountPercent}: ${title}\n\n🏪 Store: ${store}\n❌ Regular: $${origPrice}\n✅ Deal Price: $${price}\n🎟️ Code: ${coupon}\n\n👉 Claim Offer: ${SITE_URL}\n#VelaPicks #Deals #Discounts`,
+        reddit_title: `[${store}] ${title} - $${price} (Was $${origPrice})`,
+        instagram_caption: `✨ ${title} (${discountPercent}) ✨\nNow only $${price} (Was $${origPrice}) at ${store}! 🛍️\nUse Code: ${coupon}\n🔗 Grab the direct deal link in our Bio!\n#deals #shopping #discounts #gadgets #velapicks`,
+        universal_short_post: `⚡ ${title} — Now $${price} (Was $${origPrice}) | Code: ${coupon} 👉 ${SITE_URL}`
+      };
+
+      if (gKey && title) {
+        try {
+          const p = `Create valid JSON ONLY with keys: pinterest_title, pinterest_desc, facebook_post, reddit_title, instagram_caption, universal_short_post for this deal: Title="${title}", Store="${store}", Category="${category}", Price="$${price}", OriginalPrice="$${origPrice}", Discount="${discountPercent}", Code="${coupon}", Link="${SITE_URL}".`;
+          const r = await fetch(GEMINI_BASE + gKey, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: p }] }], generationConfig: { responseMimeType: "application/json" } })
+          });
+          const d = await r.json();
+          const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) payload = { ...payload, ...JSON.parse(txt) };
+        } catch (err) {}
+      }
+
+      fetch(zUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    };
+  }
+})();
 
 })();
